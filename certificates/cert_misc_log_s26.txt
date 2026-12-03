@@ -1,0 +1,16 @@
+tail in [0.15046353510631516, 0.15046353510631516]  |c1| k=1..4 lower: [0.668788, 0.930217, 0.984214, 0.996231]  2*0.668/sqrt(1+a^2): 0.4597043054704548  log10(10/9): 0.04575749056067512
+tail 4(pi^2/6-1)/(alpha^2 ln10) < 0.151: PASS
+|c1(g_k)| >= 0.668, k <= 4: PASS
+|c1(g_k)| >= 0.668, k >= 5: PASS
+2*0.668/sqrt(1+alpha^2) > 0.459: PASS
+0.151/0.459 <= 0.33: PASS
+1/pi + 0.33 <= 0.65: PASS
+log10(10/9) > 0.0457: PASS
+4*0.65/0.0457 < 57: PASS
+29*0.035 >= 1: PASS
+Thm 1.1: sqrt(2(pi^2/6-1))/alpha <= 0.42: PASS
+monotonicity: alpha^2*6*0.2 >= 1.8 (k=5): PASS
+monotonicity: 3.28*6/64 < 0.9: PASS
+N9 tail < 0.150: REJECTED (control passes)
+N10 4*0.65/0.0457 < 56: REJECTED (control passes)
+ALL PASS

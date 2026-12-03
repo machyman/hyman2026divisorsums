@@ -1,0 +1,5 @@
+# Versions used for the logged runs (Python 3.13). Later versions are expected to work.
+numpy>=2.5
+scipy>=1.18
+mpmath>=1.4
+matplotlib>=3.11

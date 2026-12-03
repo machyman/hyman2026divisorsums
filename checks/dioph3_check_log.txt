@@ -1,0 +1,6 @@
+hypothesis ||h theta|| >= h^-1/44 holds for h <= 1e6; min ratio 2.2388377237366512
+lambda=   1e+04 Q=    2 sum=3.801e-03 21/Q^2=5.250e+00 ratio=0.001
+lambda=   1e+05 Q=    7 sum=6.304e-05 21/Q^2=4.286e-01 ratio=0.000
+lambda=   1e+06 Q=   22 sum=6.636e-06 21/Q^2=4.339e-02 ratio=0.000
+lambda=   1e+07 Q=   71 sum=9.804e-07 21/Q^2=4.166e-03 ratio=0.000
+lambda=   1e+08 Q=  227 sum=1.621e-07 21/Q^2=4.075e-04 ratio=0.000

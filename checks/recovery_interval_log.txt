@@ -1,0 +1,7 @@
+k=1: P(k+3/2) = 0.273681 (+tail<2.7e-16)  lambda_hat = 0.434264  P(k+1/2) = 0.849527  inside: True
+k=2: P(k+3/2) = 0.114931 (+tail<2.7e-23)  lambda_hat = 0.174145  P(k+1/2) = 0.273681  inside: True
+k=3: P(k+3/2) = 0.052231 (+tail<2.7e-30)  lambda_hat = 0.076995  P(k+1/2) = 0.114931  inside: True
+k=4: P(k+3/2) = 0.024642 (+tail<2.7e-37)  lambda_hat = 0.035767  P(k+1/2) = 0.052231  inside: True
+k=5: P(k+3/2) = 0.011873 (+tail<2.7e-44)  lambda_hat = 0.017077  P(k+1/2) = 0.024642  inside: True
+k=6: P(k+3/2) = 0.005794 (+tail<2.7e-51)  lambda_hat = 0.008282  P(k+1/2) = 0.011873  inside: True
+ALL INSIDE

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantine Discrepancy of d(n)"
+type: software
+authors:
+  - family-names: Hyman
+    given-names: James M.
+    affiliation: "Department of Mathematics, Tulane University"
+    orcid: "https://orcid.org/0000-0001-5247-5794"
+    email: mhyman@tulane.edu
+repository-code: "https://github.com/machyman/hyman2026leading"
+license: MIT
+version: "3.2.2"
+date-released: "2026-12-03"
+identifiers:
+  - type: other
+    value: "arXiv:2612.00707"
+    description: "Preprint of the article"
+keywords:
+  - Benford's law
+  - leading digits
+  - divisor function
+  - Selberg-Delange method

@@ -1,0 +1,14 @@
+X = 100000 (9592 primes), H = 2048, precision 80 bits
+coefficients: 86.9 s; extrema: 69.5 s
+L (Lipschitz bound of phi_H) <= 1.4926;  E = 2/(pi alpha H) + 1/X <= 1.2392e-04
+|c_1| in [0.668879592 +/- 7.24e-10];  a_1 in [0.230017778 +/- 3.80e-10] + [-0.007940972 +/- 4.63e-10]j
+min phi_H in [0.1865724, 0.1865726]  near r = 0.674863  (16176 evaluations, 2334 final boxes of half-width 1.2e-07)
+max phi_H in [0.4258180, 0.4258182]  near r = 0.126946  (11808 evaluations, 2281 final boxes of half-width 1.2e-07)
+certified: min phi_1 in [0.186448, 0.186696]
+certified: max phi_1 in [0.425694, 0.425942]
+PASS  min within 2e-4 of 0.1866: certified
+PASS  max within 2e-4 of 0.4258: certified
+PASS  planted: min within 2e-4 of 0.1870: not certified (must be rejected)
+PASS  planted: max within 2e-4 of 0.4254: not certified (must be rejected)
+ALL PASS
+exit 0

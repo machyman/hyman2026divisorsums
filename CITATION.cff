@@ -8,10 +8,11 @@ authors:
     affiliation: "Department of Mathematics, Tulane University"
     orcid: "https://orcid.org/0000-0001-5247-5794"
     email: mhyman@tulane.edu
-repository-code: "https://github.com/machyman/hyman2026leading"
+repository-code: "https://github.com/machyman/hyman2026divisorsums"
+url: "https://machyman.github.io/hyman2026divisorsums/"
 license: MIT
-version: "3.2.2"
-date-released: "2026-12-03"
+version: "3.8.5"
+date-released: "2026-12-10"
 identifiers:
   - type: other
     value: "arXiv:2612.00707"
@@ -21,3 +22,17 @@ keywords:
   - leading digits
   - divisor function
   - Selberg-Delange method
+preferred-citation:
+  type: article
+  title: "Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantine Discrepancy of d(n)"
+  authors:
+    - family-names: Hyman
+      given-names: James M.
+      affiliation: "Department of Mathematics, Tulane University"
+      orcid: "https://orcid.org/0000-0001-5247-5794"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.00707"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.00707"
+      description: "arXiv preprint (math.NT)"

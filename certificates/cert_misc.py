@@ -50,4 +50,6 @@ for k, v in checks.items():
     print(f"{k}: {'PASS' if v else 'FAIL'}")
 for k, v in neg.items():
     print(f"{k}: {'REJECTED (control passes)' if not v else 'ACCEPTED (control FAILS)'}")
-print("ALL PASS" if all(checks.values()) and not any(neg.values()) else "SOME FAIL")
+ok = all(checks.values()) and not any(neg.values())
+print("ALL PASS" if ok else "SOME FAIL")
+sys.exit(0 if ok else 1)

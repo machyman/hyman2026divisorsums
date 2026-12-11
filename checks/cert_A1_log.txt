@@ -1,0 +1,6 @@
+X = 2e+08, primes = 11078937
+A1 = -1.26723680657 1.37191467479i
+tail bound 7.568e-08; total error bound 7.569e-08
+Re A1 in [-1.267236882, -1.267236731]
+Im A1 in [1.371914599, 1.371914750]
+five-decimal rounding -1.26724 + 1.37191i certified: True

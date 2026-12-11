@@ -1,0 +1,5 @@
+<p class="site-version"><small>Manuscript version {{ site.manuscript_version }} ({{ site.manuscript_date }}).
+{%- if site.github.build_revision %} Site built from commit
+<a href="https://github.com/{{ site.repository }}/tree/{{ site.github.build_revision }}"><code>{{ site.github.build_revision | slice: 0, 7 }}</code></a>.
+{%- endif %} If this commit is not the newest on
+<a href="https://github.com/{{ site.repository }}/commits/main">main</a>, the site has not rebuilt since the last push.</small></p>

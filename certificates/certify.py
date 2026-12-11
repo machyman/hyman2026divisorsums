@@ -193,4 +193,6 @@ res["negative_controls"] = {k: ("REJECTED (control passes)" if not v else "ACCEP
 for k, v in res["negative_controls"].items():
     print(f"{k}: {v}")
 json.dump(res, open(OUT, "w"), indent=1)
-print("ALL PASS" if all(v["result"] == "PASS" for v in chk.values()) and not any(neg.values()) else "SOME FAIL")
+ok = all(v["result"] == "PASS" for v in chk.values()) and not any(neg.values())
+print("ALL PASS" if ok else "SOME FAIL")
+sys.exit(0 if ok else 1)

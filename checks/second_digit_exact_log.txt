@@ -1,0 +1,3 @@
+k=1: max deviation 0.0218980055 at (d1, d2, count, total) = (1, 9, 75196, 784120)
+k=2: max deviation 0.0435770532 at (d1, d2, count, total) = (2, 0, 82194, 501463)
+k=3: max deviation 0.0288857916 at (d1, d2, count, total) = (7, 1, 25571, 191361)

@@ -1,0 +1,12 @@
+k=1 P(k+1)        0.452247420041  rounded 0.452247  margin 8.00e-08
+k=1 -P(2k+1)/2  -0.0873813196497  rounded -0.087381  margin 1.80e-07
+k=1 lambda_k      0.384031114036  rounded 0.384031  margin 3.86e-07
+k=2 P(k+1)        0.174762639299  rounded 0.174763  margin 1.39e-07
+k=2 -P(2k+1)/2   -0.017877508742  rounded -0.017878  margin 8.74e-09
+k=2 lambda_k       0.15922721913  rounded 0.159227  margin 2.81e-07
+k=3 P(k+1)       0.0769931397642  rounded 0.076993  margin 3.60e-07
+k=3 -P(2k+1)/2  -0.00414191642807  rounded -0.004142  margin 4.16e-07
+k=3 lambda_k     0.0731545190172  rounded 0.073155  margin 1.90e-08
+k=4 P(k+1)       0.0357550174839  rounded 0.035755  margin 4.83e-07
+k=4 -P(2k+1)/2  -0.00100223378748  rounded -0.001002  margin 2.66e-07
+k=4 lambda_k     0.0347918645391  rounded 0.034792  margin 3.65e-07

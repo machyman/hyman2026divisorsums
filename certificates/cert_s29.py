@@ -69,8 +69,9 @@ real = [
     ("thm:nps  1 - cos(pi/4) > 0.29", 1 - iv.cos(pi / 4), 0.29, "gt"),
     ("thm:limit0 (l=1)  1 + cos(alpha log 2)/2 - 1/2 > 0.34", 1 + iv.cos(alpha * iv.log(2)) / 2 - iv.mpf("0.5"), 0.34, "gt"),
     ("thm:limit0 (l=1)  alpha log 2 < pi", alpha * iv.log(2) - pi, 0, "lt"),
-    ("thm:C  1/15.3577 > 0.0651", 1 / iv.mpf("15.3577"), 0.0651, "gt"),
-    ("thm:C  1/(2*15.3577) > 0.03255", 1 / (2 * iv.mpf("15.3577")), 0.03255, "gt"),
+    ("thm:C  1/14.5640221 > 0.0686", 1 / iv.mpf("14.5640221"), 0.0686, "gt"),
+    ("thm:C  1/(2*14.5640221) > 0.0343", 1 / (2 * iv.mpf("14.5640221")), 0.0343, "gt"),
+    ("thm:constant_prime(iv)  1/135.898431 > 0.00735", 1 / iv.mpf("135.898431"), 0.00735, "gt"),
     ("thm:D  beta = 1 - cos(2 pi log10 2) in (1.3151, 1.3152)", 1 - iv.cos(2 * pi * iv.log(2) / iv.log(10)), 1.3151, "gt"),
     ("thm:D  beta < 1.3152", 1 - iv.cos(2 * pi * iv.log(2) / iv.log(10)), 1.3152, "lt"),
 ]
@@ -84,7 +85,7 @@ faults = [
     ("FAULT lem:dioph3 sum 4^i e^{-4^i} < 0.441", t4, 0.441, "lt"),
     ("FAULT thm:nps 1 - cos(pi/4) > 0.293", 1 - iv.cos(pi / 4), 0.293, "gt"),
     ("FAULT thm:limit0 bound > 0.343", 1 + iv.cos(alpha * iv.log(2)) / 2 - iv.mpf("0.5"), 0.343, "gt"),
-    ("FAULT thm:C 1/15.3577 > 0.0652", 1 / iv.mpf("15.3577"), 0.0652, "gt"),
+    ("FAULT thm:C 1/14.5640221 > 0.0687", 1 / iv.mpf("14.5640221"), 0.0687, "gt"),
 ]
 rej = 0
 for name, v, b, kind in faults:

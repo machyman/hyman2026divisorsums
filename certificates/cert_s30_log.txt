@@ -1,4 +1,5 @@
 (1) sum_p a_p(M_p): p <= 10000 in [1.55905268073, 1.55905268073], tail <= [0.0004286, 0.0004286]; S <= [1.559481312, 1.559481312]
     PASS S < 1.56
-(2) |t_2| > max_{p>=3}|t_p| for sigma_k and J_k, k = 1..10 and real k in [1, 10]: PASS
+    FAULT S < 1.559: REJECTED (control passes)
+(2) sampled check of Supplement Lemma S6.2 (proved analytically): |t_2| > max_{p>=3}|t_p| for sigma_k and J_k, k = 1..10 and real k in [1, 10]: PASS
 ALL PASS

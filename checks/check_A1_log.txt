@@ -1,0 +1,3 @@
+X = 2000000, primes = 148933
+A1 = -1.2672368 +1.3719141i   |A1| = 1.867629
+crude tail bound on |A1| change: 5.46e-06

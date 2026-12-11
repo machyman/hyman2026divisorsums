@@ -12,6 +12,7 @@ plus a float check of the restricted claim in Theorem 4.1 that delta_N is larges
 Usage: python3 -I cert_s30.py
 """
 import math
+import sys
 
 import numpy as np
 from mpmath import iv, mp
@@ -49,6 +50,9 @@ print(f"(1) sum_p a_p(M_p): p <= {X} in {iv.nstr(S, 12)}, tail <= {iv.nstr(tail,
 c1 = S_hi < mp.mpf("1.56")
 print("    PASS S < 1.56" if c1 else "    FAIL S < 1.56")
 ok &= c1
+fault = S_hi < mp.mpf("1.559")  # planted fault: the true S exceeds 1.5590, so this must be rejected
+print("    FAULT S < 1.559:", "ACCEPTED (control FAILS)" if fault else "REJECTED (control passes)")
+ok &= not fault
 
 # (2) delta_N at p = 2 dominates, sigma_k and J_k
 alpha = 2 * math.pi / math.log(10)
@@ -67,6 +71,7 @@ for k in list(range(1, 11)) + list(np.linspace(1, 10, 91)):
         if not tt[0] > tt[1:].max():
             bad.append((name, k))
 c2 = not bad
-print("(2) |t_2| > max_{p>=3}|t_p| for sigma_k and J_k, k = 1..10 and real k in [1, 10]:", "PASS" if c2 else f"FAIL {bad[:5]}")
+print("(2) sampled check of Supplement Lemma S6.2 (proved analytically): |t_2| > max_{p>=3}|t_p| for sigma_k and J_k, k = 1..10 and real k in [1, 10]:", "PASS" if c2 else f"FAIL {bad[:5]}")
 ok &= c2
 print("ALL PASS" if ok else "SOME FAIL")
+sys.exit(0 if ok else 1)

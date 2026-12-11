@@ -1,0 +1,28 @@
+# Jekyll configuration for the reader's site (CGR v4.2 Phase 4, adapted: GitHub's Pages builder, source main /docs)
+title: "Leading Digits of Divisor Sums"
+description: "Explicit oscillations and the Diophantine discrepancy of d(n): article, code and certificates"
+author: "James M. Hyman"
+baseurl: "/hyman2026divisorsums"
+url: "https://machyman.github.io"
+repository: "machyman/hyman2026divisorsums"
+github_username: machyman
+lang: en-US
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+header_pages:
+  - reproduce.md
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax   # writes \( \) and \[ \]; KaTeX renders them in the browser (_includes/katex.html)
+
+# Manuscript state shown on every page (changed at each release)
+manuscript_version: "3.8.5"
+manuscript_date: "2026-12-10"
+arxiv: "2612.00707"

@@ -1,10 +1,18 @@
-"""cert_s29.py -- interval-arithmetic certificates for the numerical constants in the new proofs of hyman2026zeta v3
-(Lemma 6.7 / lem:dioph3, Theorem 3.7 / thm:rotating (e), Theorem 5.1 / thm:nps, Theorem 7.1 / thm:limit0 (l = 1),
-Theorem C / thm:C). Statements are cited by LaTeX label; numbers may change between versions.
-Each check prints PASS or FAIL; then planted faults (tightened constants) must FAIL. Exit status 1 if any real check
-fails or any planted fault passes.
-Usage: python3 -I cert_s29.py
-mpmath.iv, 100-bit precision, outward rounding.
+"""cert_s29.py -- interval certificates for the numerical constants in five proofs.
+
+Paper: Lemma 5.7 (lem:dioph3), Theorem 3.8(e) (thm:rotating), Theorem 4.1 (thm:nps), Theorem 6.1
+(thm:limit0, the case l = 1) and Theorem C (thm:C). Listed in Supplement Table S3. Each check is printed
+with the LaTeX label of its statement, because labels do not change between versions of the paper.
+
+Method: mpmath.iv interval arithmetic at 100-bit precision with outward rounding. Each check prints PASS or
+FAIL. Then planted faults (the same inequalities with tightened, false constants) must FAIL.
+
+Usage:        python3 -I cert_s29.py
+Inputs:       none.
+Output:       one line per check on stdout; exit status 1 if any real check fails or any planted fault
+              passes. Recorded output: cert_s29_log.txt.
+Dependencies: mpmath.
+Run time:     about a second.
 """
 import sys
 
@@ -28,6 +36,7 @@ def check(name, cond_iv_upper_lt=None, value=None, bound=None, kind="lt"):
 
 
 def S0(n_terms=12):
+    """Enclose sum_{j >= 0} e^{-j^2}: the first n_terms terms plus a bound on the rest."""
     s = iv.mpf(0)
     for j in range(n_terms):
         s += iv.exp(-iv.mpf(j) ** 2)
@@ -38,6 +47,7 @@ def S0(n_terms=12):
 
 
 def T4(n_terms=8):
+    """Enclose sum_{i >= 0} 4^i e^{-4^i}: the first n_terms terms plus a bound on the rest."""
     s = iv.mpf(0)
     for i in range(n_terms):
         x = iv.mpf(4) ** i

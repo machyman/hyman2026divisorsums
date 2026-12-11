@@ -1,6 +1,16 @@
-"""check_tableS1.py -- R13: high-precision values of Table S1 and their distance to the six-decimal rounding boundaries.
-P(s) = sum_{n>=1} mu(n)/n log zeta(n s); lambda_k = sum_{m>=1} (-1)^{m+1} P(m k + 1)/m.
-Usage: python3 -I check_tableS1.py
+"""check_tableS1.py -- high-precision values of Supplement Table S1 and their distance to the six-decimal
+rounding boundaries.
+
+Paper: Supplement Table S1 (tab:lambda_k_values), the coefficients L_k.
+
+P(s) = sum_{n>=1} mu(n)/n log zeta(n s);  L_k = sum_{m>=1} (-1)^{m+1} P(m k + 1)/m.
+Both series are evaluated in mpmath at 40 digits. A small distance to a rounding boundary would mean
+that the six printed decimals are fragile.
+
+Usage:        python3 -I check_tableS1.py
+Output:       P(k+1), -P(2k+1)/2 and L_k, each with its rounded value and margin, on stdout. Recorded output: check_tableS1_log.txt.
+Dependencies: mpmath.
+Run time:     under a second.
 """
 import mpmath as mp
 
@@ -8,6 +18,7 @@ mp.mp.dps = 40
 
 
 def mobius(n):
+    """Return the Moebius function mu(n), by trial division."""
     r, m, p = 1, n, 2
     while p * p <= m:
         if m % p == 0:
@@ -20,6 +31,7 @@ def mobius(n):
 
 
 def P(s):
+    """Prime zeta P(s) = sum_{n>=1} mu(n)/n log zeta(n s), summed over n < 400."""
     tot = mp.mpf(0)
     for n in range(1, 400):
         mu = mobius(n)
@@ -32,6 +44,7 @@ def P(s):
 
 
 def margin(x):
+    """Distance from x to the nearest six-decimal rounding boundary."""
     y = x * 10 ** 6
     return abs(y - mp.floor(y) - mp.mpf(0.5)) / 10 ** 6  # distance to nearest rounding boundary
 

@@ -1,13 +1,23 @@
-"""cert_A1.py -- enclosure of A_1 in Proposition 6.3 (R33.5).
-A_1 = (i t/2) [ z*gamma - sum_p log p ( T_p/S_p - z/(p-1) ) ],  t = 2*pi/ln 10, z = 2^{it},
+"""cert_A1.py -- floating-point enclosure of A^(1) in Proposition 6.3 (an earlier check; see cert_A1_iv.py).
+
+Paper: Proposition 6.3 (prop:limit0_first), proved in Supplement Section S11. The certificate the paper
+cites is cert_A1_iv.py, which encloses the same quantity in interval arithmetic. This script is the faster
+floating-point check and is kept for comparison.
+
+A^(1) = (i t/2) [ z*gamma - sum_p log p ( T_p/S_p - z/(p-1) ) ],  t = 2*pi/ln 10, z = 2^{it},
 S_p = sum_{a>=0} (a+1)^{it} p^{-a},  T_p = sum_{a>=0} a (a+1)^{it} p^{-a}.
-Primes p < P0 are summed in mpmath at 40 digits (local factors to a <= 200); primes P0 <= p <= X in float64
-(local factors to a <= 6; the omitted terms are below 1e-30 each). Tail p > X: for p >= 3,
+Primes p < P0 = 10^5 are summed in mpmath at 40 digits (local factors to a <= 200); primes P0 <= p <= X in
+float64 (local factors to a <= 6; the omitted terms are below 1e-30 each). Tail p > X: for p >= 3,
 |T_p/S_p - z/(p-1)| <= [ (2p-1)/(p(p-1)^2) + 1/(p(p-1)) ] / (1 - 1/(p-1)) + 1/(p(p-1)) =: c_p/p^2, c_p <= 4.001 for p >= 1e6,
 and sum_{p>X} log p / p^2 <= 2*1.01624/X (theta(x) < 1.01624 x, Rosser-Schoenfeld). So |tail| <= (t/2)*4.001*2.0325/X.
 Float error: for p >= P0, |T_p/S_p| < 2/p and z/(p-1) carry relative error < 1e-15, so each float term has absolute
 error < 1e-18 (times log p < 20); over fewer than 1.2e7 terms, summed with fsum, the total is below 1e-11.
-Usage: python3 -I cert_A1.py [X]
+
+Usage:        python3 -I cert_A1.py [X]        (default X = 2e8)
+Output:       A^(1), the tail and total error bounds, and the enclosures of Re A^(1) and Im A^(1) on stdout.
+              Recorded output: cert_A1_log.txt.
+Dependencies: mpmath, numpy.
+Run time:     about 10 seconds.
 """
 import math
 import sys

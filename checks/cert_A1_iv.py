@@ -1,6 +1,9 @@
-"""cert_A1_iv.py -- interval-arithmetic enclosure of A_1 in Proposition 6.3 (ruling R35.3).
+"""cert_A1_iv.py -- interval-arithmetic enclosure of A^(1) in Proposition 6.3.
 
-A_1 = (i t/2) [ z*gamma - sum_p log p * D_p ],  D_p = T_p/S_p - z/(p-1),  t = 2*pi/ln 10, z = 2^{it},
+Paper: Proposition 6.3 (prop:limit0_first), proved in Supplement Section S11; named in the Data and Code
+Availability statement.
+
+A^(1) = (i t/2) [ z*gamma - sum_p log p * D_p ],  D_p = T_p/S_p - z/(p-1),  t = 2*pi/ln 10, z = 2^{it},
 S_p = sum_{a>=0} (a+1)^{it} p^{-a},  T_p = sum_{a>=0} a (a+1)^{it} p^{-a}.
 
 Method (all arithmetic in mpmath.iv, outward rounded):
@@ -13,9 +16,13 @@ Method (all arithmetic in mpmath.iv, outward rounded):
    is bracketed by its partial sum to M plus the integral bounds [(log(M+1)+1)/(M+1), (log M + 1)/M] for the tail
    (log t/t^2 decreases for t >= 2), and zeta(2) = pi^2/6.
    sum_{p>X} log p/p^3 <= 3 log 4 /(2 X^2), from theta(x) < x log 4 and partial summation.
-Usage: python3 -I cert_A1_iv.py [X] [M]
-Exit status 0 if the enclosure lies within 2.2e-8 of the printed centre -1.2672368 + 1.3719147i (the bound stated in
-Proposition 6.3). A coarser run (for example X = 100000) gives an inconclusive enclosure and exits 1.
+
+Usage:        python3 -I cert_A1_iv.py [X] [M]        (default X = 2e5)
+Output:       the enclosure of A^(1) on stdout. Exit status 0 if the enclosure lies within 2.2e-8 of the printed
+              centre -1.2672368 + 1.3719147i (the bound stated in Proposition 6.3). A coarser run (for example
+              X = 100000) gives an inconclusive enclosure and exits 1. Recorded output: cert_A1_iv_log.txt.
+Dependencies: mpmath, numpy.
+Run time:     about 12 seconds.
 """
 import math
 import sys
@@ -43,6 +50,7 @@ wi = [iv.sin(t * iv.log(a + 1)) for a in range(AMAX + 1)]
 
 
 def pm(e):
+    """Return the interval [-e, e]; for an interval e, use its upper end."""
     return iv.mpf([-e, e]) if not isinstance(e, iv.mpf) else iv.mpf([-e.b, e.b])
 
 

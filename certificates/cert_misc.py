@@ -1,14 +1,24 @@
-"""cert_misc.py -- interval certificates for the remaining numerical constants inside proofs of
-hyman2026zeta_v2_4_0 (R7_3 item 3; found while reading for S18):
-  Prop. prop:second_digit: 4(pi^2/6-1)/(alpha^2 ln 10) < 0.151; |c1(g_k)| >= 0.668 for all k
-     (k <= 4 from certify_output.json, k >= 5 from 1 - 3.28*2^-6); 2*0.668/sqrt(1+alpha^2) > 0.459;
-     0.151/0.459 <= 0.33; 1/pi + 0.33 <= 0.65; log10(10/9) > 0.0457; 4*0.65/0.0457 < 57; 29*0.035 >= 1.
-  Thm 1.1: sqrt(2(pi^2/6-1))/alpha <= 0.42.
-  Prop. prop:monotonicity (k >= 5): alpha^2 (k+1)(0.2k - 0.8) >= 1.8 at k = 5 (increasing in k);
-     3.28*6/64 < 0.9.
-Negative controls: 4(pi^2/6-1)/(alpha^2 ln 10) < 0.150 and 4*0.65/0.0457 < 56 must be rejected.
+"""cert_misc.py -- interval certificates for the remaining numerical constants in three proofs.
 
-Usage: python3 -I cert_misc.py CERTIFY_OUTPUT_JSON
+Paper: Proposition S9.1 (prop:second_digit, Supplement Section S9), Theorem 3.10 (thm:main) and
+Proposition 3.11 (prop:monotonicity). Listed in Supplement Table S3.
+
+Certified inequalities (xi = 2 pi / ln 10):
+  Proposition S9.1: 4(pi^2/6-1)/(xi^2 ln 10) < 0.151; |c1(g_k)| >= 0.668 for all k
+     (k <= 4 from certify_output.json, k >= 5 from 1 - 3.28*2^-6); 2*0.668/sqrt(1+xi^2) > 0.459;
+     0.151/0.459 <= 0.33; 1/pi + 0.33 <= 0.65; log10(10/9) > 0.0457; 4*0.65/0.0457 < 57; 29*0.035 >= 1.
+  Theorem 3.10: sqrt(2(pi^2/6-1))/xi <= 0.42. The output prints this check under its older tag "Thm 1.1".
+  Proposition 3.11 (k >= 5): xi^2 (k+1)(0.2k - 0.8) >= 1.8 at k = 5 (the left side increases in k);
+     3.28*6/64 < 0.9.
+Method: mpmath.iv interval arithmetic at 80-bit precision.
+Negative controls: 4(pi^2/6-1)/(xi^2 ln 10) < 0.150 and 4*0.65/0.0457 < 56 must be rejected.
+
+Usage:        python3 -I cert_misc.py CERTIFY_OUTPUT_JSON
+Inputs:       the JSON file written by certify.py (a recorded copy is certify_output.json in this folder).
+Output:       one PASS or FAIL line per check on stdout; exit status 1 on any failure.
+              Recorded output: cert_misc_log.txt.
+Dependencies: mpmath.
+Run time:     under a second.
 """
 import json
 import sys

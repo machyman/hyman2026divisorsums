@@ -1,8 +1,18 @@
-"""second_digit_exact.py -- Supplement S9 second-digit maxima from exact integer prefixes (Seat A finding A8).
-sigma_k(n) is computed exactly in Python integers from a smallest-prime-factor sieve; the first two digits are read
-from the decimal string, so no floating-point logarithm is involved. For k = 1, 2, 3 and N = 4e6 it prints the
-largest |P(d2 | d1) - P_B(d2 | d1)| over all digit pairs, with the maximizing pair and its exact count.
-Usage: python3 -I second_digit_exact.py [N]
+"""second_digit_exact.py -- the second-digit maxima of Supplement Section S9, recounted from exact
+integer prefixes.
+
+Paper: Supplement Section S9 and Proposition S9.1 (prop:second_digit). The same maxima come from
+tables/make_tables.py in floating point; this script confirms them without logarithms.
+
+sigma_k(n) is computed exactly in Python integers from a smallest-prime-factor sieve; the first two digits
+are read from the decimal string, so no floating-point logarithm is involved. For k = 1, 2, 3 and N = 4e6 it
+prints the largest |P(d2 | d1) - P_B(d2 | d1)| over all digit pairs, with the maximizing pair and its exact
+count.
+
+Usage:        python3 -I second_digit_exact.py [N]        (default N = 4e6)
+Output:       one line per k on stdout. Recorded output: second_digit_exact_log.txt.
+Dependencies: numpy.
+Run time:     about 12 seconds.
 """
 import math
 import sys

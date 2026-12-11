@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-11 (manuscript v3_9_2)
+- Notation follows the notation guide (v1.1) of the Benford's Law project (from the book *Beyond Benford's Law*):
+  the frequency 2 pi / ln 10 is now xi (was alpha), significand densities are psi, the logarithmic bias of
+  sigma_k is L_k (was lambda_k), the digit-d limit function is F_d (was phi_d), the density remainder is E_k
+  (was eta_k), and the first-order coefficient of Proposition 6.3 is A^(1) (was A_1). Script headers and
+  comments use the new names. Code variables keep their names (ALPHA for xi), and the printed output is
+  unchanged, so every log stays valid.
+- Figures 1, 2 and 4 and Supplement Figure S2 redrawn with the new labels; the plotted values are unchanged.
+- In the paper, the Fourier-mode index is ell except in the Erdos-Turan arguments of Section 5 and Supplement S7,
+  and the logarithm rule is stated.
+- README, the reader's site and CITATION.cff now follow the manuscript, including its shorter AI-assisted
+  preparation statement.
+- Every script now opens with a header in one form: purpose, the paper's statements by number and label,
+  method, usage, inputs, outputs and recorded log, dependencies and run time. Statement numbers follow
+  manuscript v3_9_2 (unchanged since v3_8_9); headers no longer use the former keys `hyman2026zeta` or `hyman2026leading`, and
+  working notes were removed from headers and comments. Every function has a docstring. Run times were
+  measured on a two-core machine; a laptop is usually faster.
+- No code changed: with docstrings removed, each script parses to the same syntax tree as before, and every
+  script reproduces its earlier output. The check names printed by `cert_s7.py`, `certify.py` and
+  `cert_misc.py` keep their older tags; each header maps them to the current statement numbers.
+- `checks/cert_A1_log.txt` is a fresh run. The previous log predated the tighter tail constant already in
+  the code (tail bound 5.55e-8 rather than 7.57e-8; the value of A1 is unchanged).
+
 ## 2026-12-10 (manuscript v3_8_5)
 - The repository is now `hyman2026divisorsums` (formerly `hyman2026leading`; GitHub redirects the old address). Script headers and logs written
   before this date use the former keys `hyman2026leading` or `hyman2026zeta`.

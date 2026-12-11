@@ -1,11 +1,27 @@
 #!/usr/bin/env python3
-"""
-Phase 2: Compute D_u, L_f, A, and phase class for arithmetic functions.
+"""compute_classification.py -- the digit invariants of Table 5 for sigma_k, phi, J_k and four boundary cases.
+
+Paper: Table 5 (tab:classification), Section 4.3. The (D_u, L_f) pairs it prints are the data of Supplement
+Figure S1, typed into create_fingerprint_plot.py.
+
+For a multiplicative f with correction factor g(p) at primes, over the primes up to 10^7:
+  D_u^2 = sum_p (log g(p))^2 / p    (the pretentious distance D_u),
+  L_f   = sum_p log g(p) / p        (the logarithmic bias),
+  A     = 2 exp(-xi^2 D_u^2 / 2) / sqrt(1 + k^2 xi^2)    (the Gaussian amplitude estimate),
+and the prime-bias class O+ (L_f > 0.001), O- (L_f < -0.001) or neutral. sigma_k has g(p) = 1 + p^-k and J_k
+has g(p) = 1 - p^-k. The rows for d(n), 2^omega(n), n! and p(n) are entered by hand, as in the table.
+
+Usage:        python3 -I compute_classification.py
+Inputs:       none.
+Output:       the classification table and the scatter-plot data on stdout (no log file is kept).
+Dependencies: numpy.
+Run time:     about a second.
 """
 import numpy as np
 import math
 
 def sieve_primes(N):
+    """Return the primes up to N as floats (sieve of Eratosthenes)."""
     is_prime = np.ones(N+1, dtype=bool)
     is_prime[0] = is_prime[1] = False
     for p in range(2, int(N**0.5)+1):

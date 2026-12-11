@@ -1,25 +1,33 @@
-"""cert_phi1_iv.py -- certified enclosure of the digit-1 limit points of sigma(n) (Section 7.3; ruling R38).
+"""cert_phi1_iv.py -- certified enclosure of the digit-1 limit points of sigma(n) (Section 7.3).
 
-phi_1(r) = nu_1([0, theta) - r), theta = log10 2, is the limiting digit-1 frequency at rotation r = log10 N mod 1
-(Theorem 3.8(d), k = 1). Its minimum and maximum over r are the extreme limit points of the digit-1 frequency of sigma(n).
-The paper prints 0.1866 and 0.4258 and says they lie within 2e-4 of those limit points. This script certifies that claim.
+Paper: Section 7.3 (subsec:limitD) and Theorem 3.8(d) (thm:rotating, k = 1); named in the Data and Code
+Availability statement.
+
+F_1(r) = nu_1([0, theta) - r), theta = log10 2, is the limiting digit-1 frequency at rotation r = log10 N mod 1.
+Its minimum and maximum over r are the extreme limit points of the digit-1 frequency of sigma(n). The paper
+prints 0.1866 and 0.4258 and says they lie within 2e-4 of those limit points. This script certifies that claim.
 
 All arithmetic is Arb ball arithmetic (python-flint), so every rounding error is enclosed. Steps:
-1. Fourier coefficients a_h = c_h / (1 + i h alpha), alpha = 2 pi / ln 10, h = 1..H, with
+1. Fourier coefficients a_h = c_h / (1 + i h xi), xi = 2 pi / ln 10, h = 1..H, with
    c_h = prod_{p <= X} (1 - 1/p) (1 + sum_{a >= 1} p^-a e(h log10 g(p^a))),  g(p^a) = sum_{j <= a} p^-j.
    For each p the terms a > A_p are enclosed by a ball of radius p^-(A_p+1) / (1 - 1/p).
 2. phi_H(r) = theta + 2 Re sum_{h <= H} a_h (1 - e(-h theta)) / (2 pi i h) e(h r), a trigonometric polynomial.
-   With all modes and primes <= X, phi^X differs from phi_H by at most 2/(pi alpha H) at every r, since |a_h| <= 1/(h alpha)
+   With all modes and primes <= X, phi^X differs from phi_H by at most 2/(pi xi H) at every r, since |a_h| <= 1/(h xi)
    and sum_{h > H} h^-2 < 1/H (the bound printed in Section 7.3).
 3. The primes above X move every arc probability by at most 1/X (Section 7.3: the arc probability is delta-Lipschitz in a shift,
    delta = ln 10, and E|log10 g(p^v)| <= 1/(p (p-1) ln 10); sum_{p > X} 1/(p(p-1)) < 1/X).
 4. min and max of phi_H over r in [0, 1): adaptive subdivision. On a box of half-width w around c, phi_H lies within L w of
    phi_H(c), with L = sum_{h <= H} 2 |a_h| |1 - e(-h theta)| >= sup |phi_H'|. A box is discarded once it cannot hold the extremum.
-So  min phi  is in  [min phi_H lower bound - E, min phi_H upper bound + E],  E = 2/(pi alpha H) + 1/X, and likewise for max.
+So  min phi  is in  [min phi_H lower bound - E, min phi_H upper bound + E],  E = 2/(pi xi H) + 1/X, and likewise for max.
 
 Planted faults: the same enclosures must reject the claims "within 2e-4 of 0.1870" and "within 2e-4 of 0.4254".
-Usage: python3 -I cert_phi1_iv.py [X] [H]      (defaults X = 100000, H = 2048)
-Exit status 0 if both printed claims are certified and both planted faults are rejected; 1 otherwise.
+
+Usage:        python3 -I cert_phi1_iv.py [X] [H]      (defaults X = 100000, H = 2048)
+Output:       the enclosures and verdicts on stdout. Exit status 0 if both printed claims are certified and both
+              planted faults are rejected; 1 otherwise. Recorded output: cert_phi1_iv_log.txt (its timing line
+              varies from run to run).
+Dependencies: python-flint, numpy.
+Run time:     about 2 minutes.
 """
 import math
 import sys
@@ -128,6 +136,7 @@ t2 = time.time()
 
 
 def within(lo, hi, centre, tol):
+    """Return True if the ball interval [lo, hi] lies within tol of centre."""
     return bool((lo - arb(centre)).lower() > -tol and (hi - arb(centre)).upper() < tol)
 
 

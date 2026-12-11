@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""
-Create the digit-1 oscillation figure for the Zeta-Digit Connection.
-This is the paper's most visually striking result.
+"""create_digit1_oscillation.py -- Figure 1 (fig:digit1_oscillation), the leading-digit-1 frequency of sigma(n).
 
-v2 (2026-05-10): Visual fixes per author review.
-  - Moved "Phase drifts" / "Amplitude stabilizes" annotations from
-    fig.text(0.02, ...) (which overlapped the y-axis tick labels) to
-    ax.text() inside the panels.
-  - Tightened bottom-panel y-axis from (0.15, 0.35) to (0.22, 0.24)
-    so the modulus-stabilization variations are visible. The
-    theoretical line sits at A_1/2 ≈ 0.230, centered in the new range.
+Paper: Figure 1, file fig0_digit1_oscillation.pdf.
+
+sigma(n) is computed exactly for n <= 500,000 by a divisor sieve.
+Top panel:    the frequency of leading digit 1 among sigma(1), ..., sigma(N), for 800 log-spaced N from 500 to
+              500,000; it oscillates and never settles.
+Bottom panel: the modulus |W(N)| = |N^-1 sum_{n<=N} sigma(n)^{i xi}|, xi = 2 pi / ln 10, against the
+              constant A_1/2 = |c1(g_1)|/sqrt(1 + xi^2), about 0.230, with |c1(g_1)| = 0.668877 from the
+              Euler product.
+
+Usage:        python3 -I create_digit1_oscillation.py
+Inputs:       none.
+Output:       fig0_digit1_oscillation.pdf and fig0_digit1_oscillation.png in this folder; progress and the
+              range of |W(N)| on stdout.
+Dependencies: numpy, matplotlib.
+Run time:     about 2 seconds.
 """
 import numpy as np
 import matplotlib
@@ -63,7 +69,7 @@ exp_sigma = np.exp(1j * alpha * log_sigma)
 cumsum = np.cumsum(exp_sigma)
 
 # Theoretical amplitude
-c1_g_mod = 0.668877  # from Session 1A
+c1_g_mod = 0.668877  # |c1(g_1)| from the Euler product
 sqrt_factor = np.sqrt(1 + alpha**2)
 A_half = c1_g_mod / sqrt_factor  # ≈ 0.230
 
@@ -98,7 +104,7 @@ ax1.fill_between(sample_N, digit1_freq * 100, 30.1,
                   alpha=0.08, color='#2166ac', zorder=1)
 
 ax1.set_ylabel('Digit-1 frequency (%)')
-ax1.set_ylim(10, 58)  # R14.7: headroom so the legend clears the peaks
+ax1.set_ylim(10, 58)  # headroom so the legend clears the peaks
 ax1.set_yticks([10, 15, 20, 25, 30, 35, 40, 45])
 ax1.legend(loc='upper right', fontsize=9, framealpha=0.95, ncol=1)
 ax1.grid(True, alpha=0.2, linestyle='-', linewidth=0.5)
@@ -108,19 +114,19 @@ ax1.annotate('18.8%', xy=(500000, 18.8), fontsize=9, color='#2166ac',
             ha='right', va='top', xytext=(-5, -8), textcoords='offset points',
             fontweight='bold')
 
-# "Phase drifts" annotation: moved INSIDE the panel (was fig.text(0.02, 0.72)).
+# "Phase drifts" annotation, inside the panel.
 # Place at upper-left interior, well inside axes; uses transAxes for safe placement.
-ax1.text(0.04, 0.86, 'Phase\ndrifts', transform=ax1.transAxes,  # R14.7: off the curve
+ax1.text(0.04, 0.86, 'Phase\ndrifts', transform=ax1.transAxes,  # off the curve
          fontsize=9, color='#2166ac', fontstyle='italic',
          ha='left', va='center',
          bbox=dict(boxstyle='round,pad=0.4', facecolor='white',
                    edgecolor='#2166ac', alpha=0.92, linewidth=1.0))
 
-# BOTTOM PANEL: Modulus stabilization (tightened y-axis 0.22–0.24)
+# BOTTOM PANEL: Modulus stabilization (y-axis 0.22 to 0.24)
 ax2.plot(sample_N, mod_W, color='#b2182b', linewidth=1.0,
-         label=r"$|W(N)| = |\frac{1}{N}\sum \sigma(n)^{i\alpha}|$", zorder=3)
+         label=r"$|W(N)| = |\frac{1}{N}\sum \sigma(n)^{i\xi}|$", zorder=3)
 ax2.axhline(y=A_half, color='#666666', linestyle='--', linewidth=1.2,
-            label=r"$A_1/2 = |\hat{c}_1(g)|/\sqrt{1+\alpha^2} \approx 0.230$",
+            label=r"$A_1/2 = |\hat{c}_1(g)|/\sqrt{1+\xi^2} \approx 0.230$",
             zorder=2)
 
 ax2.set_xlabel(r'$N$')
@@ -131,7 +137,7 @@ ax2.set_yticks([0.225, 0.2275, 0.230, 0.2325, 0.235])
 ax2.legend(loc='upper right', fontsize=9, framealpha=0.95)
 ax2.grid(True, alpha=0.2, linestyle='-', linewidth=0.5)
 
-# "Amplitude stabilizes" annotation: moved INSIDE the panel.
+# "Amplitude stabilizes" annotation, inside the panel.
 ax2.text(0.04, 0.30, 'Amplitude\nstabilizes', transform=ax2.transAxes,
          fontsize=9, color='#b2182b', fontstyle='italic',
          ha='left', va='center',

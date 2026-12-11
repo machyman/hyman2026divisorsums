@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""
-Generate the two-regimes figure for the Zeta-Digit paper (fig_two_regimes.pdf).
+"""create_two_regimes_fig.py -- Figure 4 (fig:two_regimes), the two regimes c = 1 and c = 2.
 
-(a) sigma(n), c = 1: frequency of leading digit 1 among sigma(1..N) in natural
-    density (oscillates log-periodically, never settles) and in logarithmic
-    density (weights 1/n; converges to Benford's 30.1%).
-(b) d(n), c = 2: moduli |N^{-1} sum_{n<=N} d(n)^{i l alpha}| for l = 1, 3, 10
-    (solid) against the leading Selberg-Delange term
-    |G_l / Gamma(z_l)| (log N)^{Re z_l - 1}, z_l = 2^{i l alpha} (dashed).
+Paper: Figure 4, file fig_two_regimes.pdf.
 
-Usage: python3 create_two_regimes_fig.py OUTDIR
-Writes OUTDIR/fig_two_regimes.pdf and prints the plotted values at N = 4e6.
-Dependencies: numpy, scipy, matplotlib. Runtime about 30 s.
+(a) sigma(n), c = 1: frequency of leading digit 1 among sigma(1..N) in natural density (oscillates
+    log-periodically, never settles) and in logarithmic density (weights 1/n; converges to Benford's 30.1%).
+(b) d(n), c = 2: moduli |N^{-1} sum_{n<=N} d(n)^{i l xi}| for l = 1, 3, 10 (solid) against the leading
+    Selberg-Delange term |G_l / Gamma(z_l)| (log N)^{Re z_l - 1}, z_l = 2^{i l xi} (dashed).
+
+Usage:        python3 -I create_two_regimes_fig.py OUTDIR
+Output:       OUTDIR/fig_two_regimes.pdf; the plotted values at N = 4e6 on stdout.
+Dependencies: numpy, scipy, matplotlib.
+Run time:     about 10 seconds.
 """
 import math
 import sys
@@ -23,7 +23,7 @@ from scipy.special import gamma as cgamma
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-plt.rcParams.update({'font.family': 'serif'})  # R14.7: one font family across Figs. 1-6
+plt.rcParams.update({'font.family': 'serif'})  # one font family across the figures
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 N = 4_000_000
@@ -64,6 +64,7 @@ P = np.nonzero(sv)[0].astype(np.float64)
 
 
 def sd_const(ell):
+    """Return |G_l/Gamma(z_l)| and z_l = 2^{i l xi} for the l-th digit mode of d(n)."""
     z = np.exp(1j * ell * ALPHA * np.log(2))
     tot = 0j
     for p in P[P < 3000]:
@@ -87,7 +88,7 @@ ax1.axhline(100 * math.log10(2), color="#666666", linestyle="--", linewidth=1.0,
 ax1.set_xscale("log")
 ax1.set_ylabel("digit-1 frequency of $\\sigma(n)$ (%)", fontsize=10)
 ax1.set_title("(a) $c = 1$: the oscillation never settles in natural density", fontsize=10)
-ax1.set_ylim(15, 54)  # R14.7: headroom so the legend clears the peaks
+ax1.set_ylim(15, 54)  # headroom so the legend clears the peaks
 ax1.legend(fontsize=8.5, loc="upper right", ncol=3)
 
 print("N = 4e6 values:")
@@ -103,10 +104,10 @@ for idx, ell in enumerate([1, 3, 10]):
 ax2.set_xscale("log")
 ax2.set_yscale("log")
 ax2.set_xlabel("$N$", fontsize=10)
-ax2.set_ylabel("$|N^{-1}\\sum_{n\\leq N} d(n)^{i\\ell\\alpha}|$", fontsize=10)
+ax2.set_ylabel("$|N^{-1}\\sum_{n\\leq N} d(n)^{i\\ell\\xi}|$", fontsize=10)
 ax2.set_title("(b) $c = 2$: modes of $d(n)$ decay like $(\\log N)^{-\\beta_\\ell}$ (dashed: leading term)",
               fontsize=10)
-ax2.legend(fontsize=8.5, loc="center right")  # R14.7: off the l = 1 trace
+ax2.legend(fontsize=8.5, loc="center right")  # off the l = 1 trace
 
 plt.tight_layout()
 plt.savefig(f"{OUT}/fig_two_regimes.pdf", bbox_inches="tight", dpi=300)

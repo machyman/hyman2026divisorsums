@@ -1,9 +1,18 @@
-"""dioph3_check.py -- S28 numerical sanity check of Lemma 6.x (Diophantine sum, third form), hyman2026zeta v3_0_0.
-For theta = log10 2 and nu = 1, c = 1/44 the hypothesis ||h theta|| >= c h^{-nu} holds for all h < q_40
-(partial quotients a_1..a_40 <= 42, best-approximation bound ||h theta|| > 1/((a_{i+1}+2) h)); it is checked
-directly for h <= 10^6. The sum over h <= 10^6 is compared with 21/Q^2, Q = floor((c sqrt(lambda))^{1/nu});
-the omitted tail h > 10^6 is below 1e-6, far below 21/Q^2 in the range tested.
-Usage: python3 -I dioph3_check.py
+"""dioph3_check.py -- numerical sanity check of Lemma 5.7 (the Diophantine sum, third form).
+
+Paper: Lemma 5.7 (lem:dioph3). Its constants are certified separately, by interval arithmetic, in
+certificates/cert_s29.py.
+
+For theta = log10 2 and nu = 1, c = 1/44, the hypothesis ||h theta|| >= c h^{-nu} holds for all h < q_40
+(the partial quotients a_1, ..., a_40 are at most 42, and the best-approximation bound gives
+||h theta|| > 1/((a_{i+1}+2) h)); it is checked directly for h <= 10^6. The sum over h <= 10^6 is compared
+with 21/Q^2, Q = floor((c sqrt(lambda))^{1/nu}); the omitted tail h > 10^6 is below 1e-6, far below 21/Q^2
+in the range tested.
+
+Usage:        python3 -I dioph3_check.py
+Output:       the sums and the bound for each lambda on stdout. Recorded output: dioph3_check_log.txt.
+Dependencies: numpy.
+Run time:     under a second.
 """
 import numpy as np
 

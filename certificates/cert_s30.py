@@ -1,15 +1,25 @@
-"""cert_s30.py -- interval certificate for hyman2026zeta v3_2_0, Corollary 3.12 (phase bound for every real k >= 1),
-plus a float check of the restricted claim in Theorem 4.1 that delta_N is largest at p = 2 for sigma_k and J_k.
+"""cert_s30.py -- interval certificate for the phase bound of Corollary 3.14 at every real k >= 1, and a
+sampled check of Supplement Lemma S6.2.
 
-(1) With r = 1/p, M_p = -alpha log(1 - 1/p) and F_p(v) = 1 - r + r e^{iv}, the bound of Cor 3.12 is
+Paper: Corollary 3.14 (cor:phase_opposition) and Supplement Lemma S6.2 (lem:S_p2, the prime 2 dominates
+delta_N). Listed in Supplement Table S3.
+
+(1) With r = 1/p, M_p = -xi log(1 - 1/p) and F_p(v) = 1 - r + r e^{iv}, the bound of Corollary 3.14 is
     S = sum_p a_p(M_p), a_p(v) = arg F_p(v) = atan(r sin v / (1 - r + r cos v)), which equals |arg c_1(g_{J_1})|.
-    Enclose S over p <= X in mpmath interval arithmetic; tail p > X: a_p(M_p) <= (pi/2)|F_p(M_p) - 1| <= (pi/2) r M_p
-    <= (pi/2) alpha / (p (p - 1)), summed over all integers n > X: <= pi alpha / (2 X).
-    Assert S < 1.56 < pi and that 1 - r + r cos M_p > 0 (so atan is the principal argument) and that
-    a_p'(v) > 0 on [0, M_p] (r + (1 - r) cos M_p > 0 suffices, since cos decreases on [0, pi] and M_p < pi).
-(2) Float check, k = 1..10 (and real k on a grid): for sigma_k and J_k, the term
-    t_p = log|1 + u_p| - Re u_p, u_p = (g(p)^{i alpha} - 1)/p, has |t_2| > max_{p >= 3} |t_p|.
-Usage: python3 -I cert_s30.py
+    S is enclosed over p <= X = 10^4 in mpmath interval arithmetic. Tail p > X: a_p(M_p) <= (pi/2)|F_p(M_p) - 1|
+    <= (pi/2) r M_p <= (pi/2) xi / (p (p - 1)), summed over all integers n > X: <= pi xi / (2 X).
+    The script asserts S < 1.56 < pi, that 1 - r + r cos M_p > 0 (so atan gives the principal argument), and
+    that a_p'(v) > 0 on [0, M_p] (r + (1 - r) cos M_p > 0 suffices, since cos decreases on [0, pi] and M_p < pi).
+    Planted fault: S < 1.559 is false and must be rejected.
+(2) Floating-point sample of Lemma S6.2, which the Supplement proves analytically. For k = 1..10 (and real k
+    on a grid), for sigma_k and J_k, the term t_p = log|1 + u_p| - Re u_p, u_p = (g(p)^{i xi} - 1)/p,
+    satisfies |t_2| > max_{p >= 3} |t_p|.
+
+Usage:        python3 -I cert_s30.py
+Inputs:       none.
+Output:       PASS or FAIL lines on stdout; exit status 1 on any failure. Recorded output: cert_s30_log.txt.
+Dependencies: mpmath, numpy.
+Run time:     under a second.
 """
 import math
 import sys
@@ -24,6 +34,7 @@ X = 10_000
 
 
 def primes(n):
+    """Return the primes up to n (sieve of Eratosthenes)."""
     s = bytearray([1]) * (n + 1)
     s[0:2] = b"\x00\x00"
     for i in range(2, int(n ** 0.5) + 1):
@@ -60,6 +71,7 @@ P = np.array(primes(200_000), float)
 
 
 def t(gp):
+    """Return t_p = log|1 + u_p| - Re u_p, u_p = (g(p)^{i xi} - 1)/p, for the array gp of g(p)."""
     u = (np.exp(1j * alpha * np.log(gp)) - 1) / P
     return np.log(np.abs(1 + u)) - u.real
 

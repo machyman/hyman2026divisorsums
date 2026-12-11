@@ -1,16 +1,22 @@
-"""thmA_check.py -- numerics for Theorem A / Theorem 3.7 of hyman2026zeta (Table 'limitD' and the digit-1 limit points).
-Usage: python3 -I thmA_check.py
-(1) nu_k Fourier coefficients a_h = c_h(g_k)/(1 + i k h alpha), c_h from Euler products (primes <= 2e5; a <= 40 for
+"""thmA_check.py -- numerics for Theorem A and Theorem 3.8: Table 6 and the digit-1 limit points.
+
+Paper: Theorem A (thm:A), Theorem 3.8 (thm:rotating), Table 6 (tab:limitD) and the digit-1 limit points of
+Section 7.3 (subsec:limitD). The limit points are certified separately in checks/cert_phi1_iv.py.
+
+(1) nu_k Fourier coefficients a_h = c_h(g_k)/(1 + i k h xi), c_h from Euler products (primes <= 2e5; a <= 40 for
     p < 1000, a <= 4 above, omitted terms < 1e-12), h <= H = 2048.
     D(nu_k) = max - min of F(u) - u on the grid u = j/2^16, F from the truncated Fourier series (by FFT).
-    Truncation bound (v3_2_0, corrected after MACR round 3, Kimi R3-01 and ChatGPT R3-03): since |a_h| <= 1/(k h alpha),
-    the omitted modes change F(u) - u on any arc by at most (2/(pi k alpha)) sum_{h>H} h^-2 < 2/(pi k alpha H),
-    and max - min by at most twice that. Earlier versions printed half the per-arc bound.
+    Truncation bound: since |a_h| <= 1/(k h xi), the omitted modes change F(u) - u on any arc by at most
+    (2/(pi k xi)) sum_{h>H} h^-2 < 2/(pi k xi H), and max - min by at most twice that.
 (2) Empirical extreme discrepancy of {log10 sigma_k(n)}, n <= N, at N = 2.5e5, 5e5, 1e6 (sigma_{-k} by divisor sieve).
 (3) D(q_delta) of the wrapped exponential, delta = ln10/k, and ln10/(8k).
-(4) k = 1: phi_1(r) = nu_1([0, log10 2) - r); its min and max are the limit points of the digit-1 frequency of sigma(n);
+(4) k = 1: F_1(r) = nu_1([0, log10 2) - r); its min and max are the limit points of the digit-1 frequency of sigma(n);
     compared with the observed digit-1 frequency over 1e3 <= N <= 5e5.
-Origin: verification/s27/inv63.py and verification/s28/thm_checks.py (S27 INV, S28); H and the tail bound revised S30.
+
+Usage:        python3 -I thmA_check.py
+Output:       the rows of Table 6 and the limit points on stdout. Recorded output: thmA_check_log.txt.
+Dependencies: numpy.
+Run time:     about 40 seconds.
 """
 import numpy as np
 
@@ -28,6 +34,7 @@ NG = 2 ** 16
 
 
 def logg(p, a, k):
+    """log g_k(p^a), where g_k(p^a) = sum_{j<=a} p^{-jk}."""
     return np.log((1 - p ** (-k * (a + 1))) / (1 - p ** (-k)))  # g_k(p^a) = sum_{j<=a} p^{-jk}
 
 
@@ -44,16 +51,19 @@ def c_all(k):
 
 
 def coeffs(k):
+    """Fourier coefficients a_h = c_h(g_k)/(1 + i k h xi) for h = 1..H."""
     hs = np.arange(1, H + 1)
     return hs, c_all(k) / (1 + 1j * k * hs * alpha)
 
 
 def tail_arc(k):
+    """Per-arc bound on the change of F(u) - u from the omitted modes h > H."""
     h = np.arange(H + 1, 10 ** 7, dtype=float)
     return 2 / (np.pi * k * alpha) * (np.sum(1 / h ** 2) + 1 / 10 ** 7)
 
 
 def D_nu(k, hs, ah):
+    """D(nu_k) from the truncated Fourier series by FFT, with its truncation bound 2 tail_arc(k)."""
     b = np.zeros(NG, complex)
     b[hs] = ah / (2j * np.pi * hs)
     E = 2 * np.real(np.sum(b) - np.fft.fft(b))        # F(u_j) - u_j, u_j = j/NG
@@ -61,6 +71,7 @@ def D_nu(k, hs, ah):
 
 
 def D_q(k):
+    """Discrepancy D(q_delta) of the wrapped exponential, delta = ln 10 / k."""
     d = np.log(10) / k
     u = np.linspace(0, 1, 200001)
     F = np.expm1(d * u) / np.expm1(d)
@@ -68,6 +79,7 @@ def D_q(k):
 
 
 def emp(k, Ns):
+    """Empirical extreme discrepancy of {log10 sigma_k(n)} at each N in Ns."""
     N = max(Ns)
     s = np.zeros(N + 1)
     for d in range(1, N + 1):
@@ -97,7 +109,7 @@ hs, ah = keep[1]
 th = np.log10(2.0)
 b = np.zeros(NG, complex)
 b[hs] = ah * (1 - np.exp(-2j * np.pi * hs * th)) / (2j * np.pi * hs)
-phi = th + 2 * np.real(np.fft.ifft(b) * NG)              # phi_1(r_j), r_j = j/NG
+phi = th + 2 * np.real(np.fft.ifft(b) * NG)              # F_1(r_j), r_j = j/NG
 print(f"k=1: digit-1 limit points [min, max] of phi_1 = [{phi.min():.5f}, {phi.max():.5f}]; "
       f"truncation error per arc <= {tail_arc(1):.2e}")
 N = 500_000

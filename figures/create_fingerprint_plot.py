@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""
-Create the digit fingerprint scatter plot: (D_u, L_f) for all functions.
+"""create_fingerprint_plot.py -- Supplement Figure S1 (fig:fingerprint), the digit fingerprint (D_u, L_f).
 
-v2 (2026-05-10): Visual fixes per author review.
-  - Main panel: σ_1, σ_2 labeled directly; σ_3..σ_6 collectively pointed
-    to by an arrow leading to a zoomed inset.
-  - Inset (upper-right corner): magnified view of the σ_3..σ_6 cluster
-    near the origin, with individual labels clearly readable.
-  - Benford-limit star label relocated to lower-left of origin (away
-    from the σ-cluster).
+Paper: Supplement Figure S1, file fig_fingerprint.pdf.
+
+Each function is a point (D_u, L_f): sigma_1, ..., sigma_6 (L_f > 0) and J_1 = phi, J_2, J_3 (L_f < 0). The
+values are typed in from the output of compute_classification.py. Shading marks the two prime-bias classes,
+a star marks the Benford limit at the origin, and an inset magnifies the sigma_3, ..., sigma_6 cluster near
+the origin.
+
+Usage:        python3 -I create_fingerprint_plot.py
+Inputs:       none (the data are in the script).
+Output:       fig_fingerprint.pdf and fig_fingerprint.png in this folder.
+Dependencies: matplotlib, numpy.
+Run time:     about a second.
 """
 import numpy as np
 import matplotlib
@@ -73,7 +77,7 @@ for k, (Du, Lf) in jordan_k.items():
     ax.plot(Du, Lf, 's', color='#b2182b', markersize=7, zorder=5,
             markeredgecolor='white', markeredgewidth=0.8)
 
-# J_k labels — all in main panel, well-spaced
+# J_k labels, all in the main panel
 ax.annotate(r'$\varphi = J_1$', xy=jordan_k[1], xytext=(10, -4),
             textcoords='offset points', fontsize=10, color='#b2182b')
 ax.annotate(r'$J_2$', xy=jordan_k[2], xytext=(10, 6),
@@ -104,7 +108,7 @@ ax.axvline(x=0, color='#999999', linewidth=0.5, linestyle='-', zorder=0)
 ax.fill_between([0, 0.7], 0, 0.6, alpha=0.04, color='#2166ac', zorder=0)
 ax.fill_between([0, 0.7], -0.7, 0, alpha=0.04, color='#b2182b', zorder=0)
 
-# Phase-class labels — placed in clearly empty regions, AWAY from inset (upper-right) location
+# Phase-class labels, in empty regions away from the inset (upper right)
 ax.text(0.04, 0.46, '$\\mathcal{O}^+$ ($\\sigma_k$ family)', fontsize=9.5,
         color='#2166ac', alpha=0.75, ha='left', va='center',
         fontstyle='italic', fontweight='bold')
@@ -128,8 +132,8 @@ axins = inset_axes(ax, width="38%", height="32%",
 inset_label_offsets = {
     3: (8, 6),     # upper-right
     4: (8, 6),     # upper-right
-    5: (8, -12),   # R14.7: lower-right of its own point
-    6: (-16, 6),   # R14.7: upper-left of its own point
+    5: (8, -12),   # lower-right of its own point
+    6: (-16, 6),   # upper-left of its own point
 }
 for k in [3, 4, 5, 6]:
     Du, Lf = sigma_k[k]
@@ -146,7 +150,7 @@ axins.plot(sigma_Du, sigma_Lf, '-', color='#2166ac', alpha=0.3, linewidth=1, zor
 axins.plot(0, 0, '*', color='#444444', markersize=11, zorder=6,
             markeredgecolor='white', markeredgewidth=0.6)
 
-# Inset axis limits — tight around σ_3..σ_6 cluster + origin
+# Inset axis limits: tight around the σ_3..σ_6 cluster and the origin
 axins.set_xlim(-0.005, 0.105)
 axins.set_ylim(-0.005, 0.10)
 axins.set_xticks([0, 0.05, 0.10])
@@ -161,7 +165,7 @@ mark_inset(ax, axins, loc1=2, loc2=4, fc="none", ec='#666666',
 
 # Inset title
 axins.text(0.04, 0.96, r'Detail: $\sigma_3, \ldots, \sigma_6$', transform=axins.transAxes,
-           fontsize=8, va='top', ha='left', color='#444444')  # R14.7: inside the inset, off the frame
+           fontsize=8, va='top', ha='left', color='#444444')  # inside the inset, off the frame
 
 # ---- LEGEND ----
 from matplotlib.lines import Line2D

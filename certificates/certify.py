@@ -1,25 +1,34 @@
-"""certify.py -- interval-arithmetic certificates for the floating-point steps inside proofs of
-hyman2026zeta_v2_4_0 (R7_3; S17 item 3).
+"""certify.py -- interval-arithmetic certificates for the floating-point steps inside four proofs.
+
+Paper: Proposition 3.11 (prop:monotonicity), Supplement Proposition S6.3 (prop:effective_bound, the
+effective Gaussian bound), Corollary 3.14 (cor:phase_opposition) and Theorem 3.10 (thm:main). Listed in
+Supplement Table S3. cert_misc.py reads the JSON file that this script writes.
 
 Every number is an mpmath.iv interval (outward rounding, 80-bit working precision). Euler products
-are evaluated exactly-in-intervals over the primes p <= X, with
+are evaluated in intervals over the primes p <= X, with
   * the prime-power series truncated at a_max(p) and its remainder sum_{a > a_max} p^{-a} = p^{-a_max}/(p-1)
     added to the real and imaginary parts as a symmetric interval, and
-  * the primes p > X bounded by |L_p - 1| <= e_p := l*alpha*p^{-(k+1)}/(1 - p^{-k}) (proof of
-    Prop. prop:monotonicity, valid for sigma_k and J_k and every k >= 1), whence
+  * the primes p > X bounded by |L_p - 1| <= e_p := l*xi*p^{-(k+1)}/(1 - p^{-k}) (proof of
+    Proposition 3.11, valid for sigma_k and J_k and every k >= 1), whence
         |log|L_p|| <= e_p/(1 - e_p),   |arg L_p| <= (pi/2) e_p,
-    and sum_{p > X} e_p <= l*alpha/(1 - X^{-k}) * sum_{n > X} n^{-(k+1)} <= l*alpha/(1 - X^{-k}) * X^{-k}/k.
+    and sum_{p > X} e_p <= l*xi/(1 - X^{-k}) * sum_{n > X} n^{-(k+1)} <= l*xi/(1 - X^{-k}) * X^{-k}/k.
 
-Certified statements (each printed with its interval and PASS/FAIL):
-  C1  Prop. prop:monotonicity, k <= 4: A_1 > A_2 > A_3 > A_4 > A_5 (A_k = 2|c1(g_k)|/sqrt(1+k^2 alpha^2)).
-  C2  Prop. prop:monotonicity constants: alpha/(1-2^-5) < 2.82; 2^6 P(6) < 1.093; 3*1.093 <= 3.28.
-  C3  Thm 3.3 Step 2: |eps_k| <= 0.05 for k <= 7, eps_k = |c1(g_k)| exp(alpha^2 Du(sigma_k)^2/2) - 1;
-      and the k >= 8 bound: max(alpha^2 P(17)/2, -log(1 - 3.28*2^-9)) < log(1.007).
-  C4  Cor. cor:phase_opposition: arg c1 < 0 for sigma_k, > 0 for J_k, and |arg c1| <= 1.56 < pi, k <= 6.
-  C5  Thm 1.1: ||eta_k||_2 <= 0.18 for k = 1, 2 (modes l = 2..10 plus tail 2/(k^2 alpha^2 * 10));
+Certified statements (each printed with its interval and PASS/FAIL under the names C1 to C5):
+  C1  Proposition 3.11, k <= 4: A_1 > A_2 > A_3 > A_4 > A_5 (A_k = 2|c1(g_k)|/sqrt(1+k^2 xi^2)).
+  C2  Proposition 3.11 constants: xi/(1-2^-5) < 2.82; 2^6 P(6) < 1.093; 3*1.093 <= 3.28.
+  C3  Proposition S6.3: |eps_k| <= 0.05 for k <= 7, eps_k = |c1(g_k)| exp(xi^2 Du(sigma_k)^2/2) - 1;
+      and the k >= 8 bound: max(xi^2 P(17)/2, -log(1 - 3.28*2^-9)) < log(1.007).
+  C4  Corollary 3.14: arg c1 < 0 for sigma_k, > 0 for J_k, and |arg c1| <= 1.56 < pi, k <= 6.
+  C5  Theorem 3.10: ||E_k||_2 <= 0.18 for k = 1, 2 (modes l = 2..10 plus tail 2/(k^2 xi^2 * 10));
       min(0.18, 0.42/k) < A_k/sqrt(2) for k = 1..4; A_5/sqrt(2) > 0.49/5 via the k >= 5 bound.
+Planted faults: tightened versions of these claims are false and must be rejected by the same comparisons.
 
-Usage: python3 -I certify.py OUTJSON [X]
+Usage:        python3 -I certify.py OUTJSON [X]
+Inputs:       X, the prime cutoff (default 20000).
+Output:       PASS or FAIL lines on stdout and every interval in OUTJSON; exit status 1 on any failure.
+              Recorded output: certify_log.txt and certify_output.json.
+Dependencies: mpmath, numpy.
+Run time:     about 1 minute.
 """
 import json
 import sys
@@ -46,6 +55,7 @@ TWO = iv.mpf(2)
 
 
 def sym(r):
+    """Return the interval [-b, b], where b is the upper end of r."""
     return iv.mpf([-r.b, r.b])
 
 
@@ -56,6 +66,7 @@ def lng_sigma(p, a, k):
 
 
 def lng_jordan(p, a, k):
+    """log g(p^a) for J_k: log(1 - p^{-k}) when a >= 1, and 0 when a = 0."""
     P = iv.mpf(p)
     return iv.log(ONE - P ** (-k)) if a >= 1 else iv.mpf(0)
 
@@ -82,6 +93,7 @@ def local(p, k, ell, lng):
 
 
 def euler(k, ell, fam):
+    """Enclose log|c_l(g)| and arg c_l(g) for sigma_k or J_k: primes p <= X plus the bounded tail."""
     lng = lng_sigma if fam == "sigma" else lng_jordan
     lm, ar = iv.mpf(0), iv.mpf(0)
     for p in PRIMES:
@@ -97,6 +109,7 @@ def euler(k, ell, fam):
 
 
 def Psum(sexp):
+    """Enclose P(s) = sum_p p^{-s}: primes p <= X plus the tail bound X^{1-s}/(s-1)."""
     v = iv.mpf(0)
     for p in PRIMES:
         v += iv.mpf(p) ** (-sexp)
@@ -105,6 +118,7 @@ def Psum(sexp):
 
 
 def Du2_sigma(k):
+    """Enclose Du(sigma_k)^2 = sum_p log(1 + p^{-k})^2 / p, with the primes beyond X bounded."""
     v = iv.mpf(0)
     for p in PRIMES:
         P = iv.mpf(p)
@@ -114,6 +128,7 @@ def Du2_sigma(k):
 
 
 def I(x):
+    """Return the end points of the interval x as two floats, for the JSON output."""
     return [float(x.a), float(x.b)]
 
 
@@ -122,6 +137,7 @@ chk = res["checks"]
 
 
 def record(name, ok, **data):
+    """Store a named check in the output and print PASS or FAIL with its data."""
     chk[name] = dict(data, result="PASS" if ok else "FAIL")
     print(f"{name}: {'PASS' if ok else 'FAIL'} {data}")
 
@@ -180,7 +196,7 @@ ok = all(eta[k].b <= 0.18 for k in eta) and cmp_ok and k5.a > 0.49 / 5
 record("C5_eta_bound", ok, eta={k: I(eta[k]) for k in eta},
        A_over_sqrt2={k: I(A[k] / iv.sqrt(TWO)) for k in range(1, 5)}, k5_lower=I(k5))
 
-# Planted-fault negative controls (R7_3): each planted false claim must be rejected by the same comparisons.
+# Planted-fault negative controls: each planted false claim must be rejected by the same comparisons.
 neg = {
     "N1 A_5 > A_4": A[5].a > A[4].b,
     "N2 eps_1 <= 0.048 (true value 0.0482)": max(abs(eps[1].a), abs(eps[1].b)) <= 0.048,

@@ -1,12 +1,19 @@
-"""thmD_check.py -- numerics for Theorem D / Theorem 7.1 and Corollary 7.2 of hyman2026zeta v3_0_0 (Table 'thmD').
-   c_1(g_eps) = G_1 exp(b*gamma + J_1) eps^(1-z) [1 + O(eps)],  z = 2^{i alpha}, b = z - 1,
-   G_1 = prod_p (1-1/p)^z sum_a (a+1)^{i alpha} p^{-a},  J_1 = int_0^1 (B(u)-b) du/u + int_1^inf B(u) du/u,
-   B(u) = (1+e^{-u})^{i alpha} - 1,  g_eps(n) = sigma_eps(n)/n^eps.
+"""thmD_check.py -- numerics for Theorem D: Table 3 and the constant C of Corollary 6.2.
+
+Paper: Theorem D (thm:D), Theorem 6.1 (thm:limit0), Table 3 (tab:thmD, the residual r(eps) for l = 1) and
+the constant C of Corollary 6.2 (thm:regularization), equation (21).
+
+   c_1(g_eps) = G_1 exp(b*gamma + J_1) eps^(1-z) [1 + O(eps)],  z = 2^{i xi}, b = z - 1,
+   G_1 = prod_p (1-1/p)^z sum_a (a+1)^{i xi} p^{-a},  J_1 = int_0^1 (B(u)-b) du/u + int_1^inf B(u) du/u,
+   B(u) = (1+e^{-u})^{i xi} - 1,  g_eps(n) = sigma_eps(n)/n^eps.
 Actual log c_1(g_eps): sum over p <= X of principal logs of the local factors, plus the tail
 int_{eps log X}^inf B(u) du/u (prime density 1/(x log x); the O(p^-2) local remainder beyond X is below 1e-7).
-Also prints C = 2|G_1| exp Re(b gamma + J_1) and |Gamma(z) e^{b gamma + J_1}| (Remark 7.3).
-Usage: python3 -I thmD_check.py
-Origin: verification/s27/inv62.py and verification/s28/thm_checks.py (S27 INV, S28).
+Also prints C = 2|G_1| exp Re(b gamma + J_1) and |Gamma(z) e^{b gamma + J_1}| (see equation (21)).
+
+Usage:        python3 -I thmD_check.py
+Output:       the residuals and constants on stdout. Recorded output: thmD_check_log.txt.
+Dependencies: numpy, mpmath.
+Run time:     about 7 seconds.
 """
 import mpmath as mp
 import numpy as np
@@ -33,6 +40,7 @@ print("|G_1| =", abs(np.exp(logG)), " |G_1/Gamma(z)| =", abs(np.exp(logG)) * abs
 
 
 def B(u):
+    """B(u) = (1 + e^{-u})^{i t} - 1."""
     return mp.power(1 + mp.e ** (-u), 1j * t) - 1
 
 
@@ -43,6 +51,7 @@ print("|Gamma(z) e^(b gamma + J_1)| =", abs(complex(mp.gamma(z))) * abs(np.exp(b
 
 
 def log_c(eps):
+    """log c_1(g_eps): principal logs of the local factors over p <= X plus the integral tail."""
     pe = Pc ** (-eps)
     g = (1 - pe ** (a + 1)) / (1 - pe)       # g_eps(p^a) = sum_{j=0}^{a} p^{-j eps}
     loc = (1 - 1 / P) * (1 + np.sum(np.exp(1j * t * np.log(g)) * Pc ** (-a), axis=1))

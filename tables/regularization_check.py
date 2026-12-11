@@ -1,13 +1,18 @@
-"""regularization_check.py -- ratios |c1(g_eps)|/eps^beta after Theorem thm:regularization (hyman2026zeta).
+"""regularization_check.py -- the ratios |c1(g_eps)|/eps^beta of Corollary 6.2 as eps -> 0.
+
+Paper: Corollary 6.2 (thm:regularization, the power law at k = 0) and its constant C, equation (21).
 
 The Euler product for the correction factor g_eps(n) = sigma_eps(n)/n^eps runs over the primes
 below 1.6e7. The prime tail beyond that point is added from the prime number theorem:
-  sum_{p > X} F(p^-eps)/p  ~  int_{ln X}^inf F(e^{-eps t})/t dt,   F(u) = 1 - cos(alpha log(1+u)),
+  sum_{p > X} F(p^-eps)/p  ~  int_{ln X}^inf F(e^{-eps t})/t dt,   F(u) = 1 - cos(xi log(1+u)),
 since log|L_eps(p)| = -F(p^-eps)/p + O(p^-2). The script also prints the limit C/2 of the
-theorem and the residuals 1 - ratio/(C/2).
+corollary and the residuals 1 - ratio/(C/2).
 
-Usage: python3 -I regularization_check.py OUTJSON
-Requires numpy, scipy.
+Usage:        python3 -I regularization_check.py OUTJSON
+Output:       the ratios and residuals on stdout and in OUTJSON. A recorded copy is
+              regularization_check_output.json in this folder.
+Dependencies: numpy, scipy.
+Run time:     about 10 seconds.
 """
 import json
 import math
@@ -28,6 +33,7 @@ BETA = 1 - math.cos(ALPHA * math.log(2))
 
 
 def local_factors(logg):
+    """Local factors (1 - 1/p) sum_{a<65} g(p^a)^{i xi} p^{-a} at every prime, given log g by logg."""
     acc = np.zeros(len(P), dtype=np.complex128)
     for a in range(0, 65):
         w = P ** (-float(a))

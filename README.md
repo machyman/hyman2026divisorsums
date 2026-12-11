@@ -6,9 +6,9 @@
 Code, interval-arithmetic certificates and logs for
 
 > J. M. Hyman, *Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantine Discrepancy of d(n)*,
-> arXiv:2612.00707 (https://arxiv.org/abs/2612.00707). Manuscript version 3.8.5 (2026-12-10).
+> arXiv:2612.00707 (https://arxiv.org/abs/2612.00707). Manuscript version 3.9.2 (2026-12-11).
 
-Every program named in the article and its Supplement is here. The repository was named `hyman2026leading` until 2026-12-10;
+Every program named in the article and its Supplement is here. The repository was named `hyman2026leading` until 2026-12-11;
 script headers and logs written before then use that key or the earlier `hyman2026zeta`.
 
 ## Quick start
@@ -80,23 +80,15 @@ corresponding sums over all integers; each script states its tail bounds in its 
 | create_figures_v3.py | Fig. S2 | `python3 create_figures_v3.py` |
 | compute_classification.py | Table 5 | `python3 compute_classification.py` |
 
-The PDFs in this folder are the figures as printed in v3_8_5 (unchanged since v3_1_0).
+The PDFs in this folder are the figures as printed in v3_9_2. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
 
 ## Development Tools
 
-During the preparation of this manuscript, the author used the AI assistant Claude (Anthropic) to check literature and
-citations against the sources and for prose editing. Several results began as proposals, with proof sketches, in an AI
-review by ChatGPT (OpenAI): Theorems A(ii)-(iii), B(i), C(i)-(ii), D, 5.10 and 5.11, Propositions 3.9 and 6.3 with the
-remarks on them in Supplement Section S11, Supplement Propositions S10.4 and S10.5 and Lemma S6.2, the
-characterization of Generalized Benford limit laws in Supplement Section S5, the comparison with circle walks and
-mod-Poisson convergence and the remark on c^omega(n) in Section 1.3, the error budget in Section 7.3, and the
-extension of the phase bound in Corollary 3.14 to real k. The author and Claude collaborated to write the proofs given
-here for these and several other results, and Claude checked them, where possible by computation and interval
-arithmetic, and wrote or revised the Python scripts that produce the tables and figures. ChatGPT, Gemini, DeepSeek,
-Kimi, GLM and Grok served as independent reviewers and cross-checked literature claims. ChatGPT also pointed to the
-bound of Luchin, Salikhov and Zolotukhina used in Theorem C, which Claude checked against the original article. The
-author directed the work, made every decision on what to state, prove and include, and takes full responsibility for
-the article.
+The author used Claude (Anthropic; Claude Opus 5.5 and earlier Claude models) for prose editing, citation checking,
+the Python scripts, and writing and checking proofs. Several results, including Theorem D and parts of Theorems A-C,
+began as proposals with proof sketches from ChatGPT (OpenAI; GPT-6.2 and earlier models), which also served as an
+independent reviewer with Kimi (Moonshot AI, K3.1). These tools were used between November 2025 and December 2026. The
+author directed the work, decided what to state, prove and include, and takes full responsibility for the article.
 
 This text follows the AI-Assisted Preparation statement in the article.
 

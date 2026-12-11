@@ -11,8 +11,8 @@ authors:
 repository-code: "https://github.com/machyman/hyman2026divisorsums"
 url: "https://machyman.github.io/hyman2026divisorsums/"
 license: MIT
-version: "3.8.5"
-date-released: "2026-12-10"
+version: "3.9.2"
+date-released: "2026-12-11"
 identifiers:
   - type: other
     value: "arXiv:2612.00707"

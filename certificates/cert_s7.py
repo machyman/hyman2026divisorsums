@@ -1,15 +1,26 @@
 """cert_s7.py -- interval-arithmetic certificates for the numerical inequalities in the proofs of
-Section 6.2 of hyman2026zeta (Lemma 6.6, Proposition 6.5, Corollary 6.7, Proposition 6.8) and of
-Supplement Section S7 (Lemmas S7.3, S7.5; the partial quotients of log10 2).  R14.2, S26.
+Section 5 and of Supplement Section S7.
 
-Every quantity is an mpmath.iv interval (outward rounding, 100-bit precision).  Prime sums run over
+Paper: Lemma 5.4 (lem:dioph), Proposition 5.3 (prop:dn_twosided), Corollary 5.5 (cor:dn_power) and
+Proposition 5.6 (prop:nkd); Supplement Lemmas S7.3 (lem:S_G) and S7.5 (lem:S_dioph2); and the partial
+quotients a_1, ..., a_40 of log10 2 printed in Supplement Section S7. Listed in Supplement Table S3.
+
+Printed tags: the check names keep older statement numbers. L6.6 is Lemma 5.4, P6.5 is Proposition 5.3,
+C6.7 is Corollary 5.5, P6.8 is Proposition 5.6, S7.3a and S7.3b are Lemma S7.3, and S7.5 is Lemma S7.5.
+
+Method: every quantity is an mpmath.iv interval (outward rounding, 100-bit precision). Prime sums run over
 p <= X = 10^6 in intervals; the tail over p > X is bounded by the corresponding sum over all n > X:
   sum_{p>X} 1/(p(p-1)) <= 1/X,   sum_{p>X} 1/(p-1)^2 <= 1/(X-1),   prod_{p>X}(1-2/p^2) >= 1 - 2/(X-1).
-Each statement prints its interval and PASS/FAIL.  Planted faults (tightened constants) must be
-REJECTED; they show the checks can fail.  The integral bounds of Lemma S7.4 are proved in the text
-(derivative comparison) and need no certificate.
+Each statement prints its interval and PASS or FAIL. Planted faults (tightened constants) must be rejected;
+they show that the checks can fail. The integral bounds of Supplement Lemma S7.4 are proved in the text
+by comparing derivatives and need no certificate.
 
-Usage: python3 -I cert_s7.py
+Usage:        python3 -I cert_s7.py
+Inputs:       none.
+Output:       one line per check and the partial quotients on stdout; exit status 1 on any failure.
+              Recorded output: cert_s7_log.txt.
+Dependencies: mpmath, numpy.
+Run time:     about 6 seconds.
 """
 import sys
 
@@ -34,15 +45,18 @@ results = []
 
 
 def check(name, ok, val):
+    """Record a named check and print PASS or FAIL with its value."""
     results.append((name, bool(ok)))
     print(f"{'PASS' if ok else 'FAIL'}  {name}: {val}")
 
 
 def lt(a, b):   # certified a < b
+    """Return True if a < b holds for every point of the two intervals."""
     return iv.mpf(a).b < iv.mpf(b).a
 
 
 def le(a, b):
+    """Return True if a <= b holds for every point of the two intervals."""
     return iv.mpf(a).b <= iv.mpf(b).a
 
 
@@ -66,6 +80,7 @@ check("S7.3a  exp(0.27316 + 0.37507) < 1.9122", lt(e3, 1.9122), e3)
 
 
 def f2(r):
+    """Interval value of 2^-r ((5/4 + r)^(1/2) + 1/2), the function maximized in Lemma S7.3."""
     return iv.mpf(2) ** (-r) * (iv.sqrt(iv.mpf(5) / 4 + r) + iv.mpf(1) / 2)
 
 
@@ -95,8 +110,9 @@ check("S7.3a  3.91 * 4.06 <= 15.9 (C_c)", le(iv.mpf(3.91) * iv.mpf(4.06), 15.9),
 check("S7.3b  Pi_2 = prod_p (1 - 2/p^2) > 0.3226", lt(0.3226, Pi2), Pi2)
 
 
-# ---------------- series used in Lemma 6.6 and Lemma S7.5 ----------------
+# ---------------- series used in Lemma 5.4 and Lemma S7.5 ----------------
 def ser(fn, J=12):
+    """Sum fn(j) for j = 0, ..., J-1 in interval arithmetic."""
     s = iv.mpf(0)
     for j in range(J):
         s += fn(j)
@@ -120,7 +136,7 @@ check("S7.5   4 * 3.3 = 13.2 and 13.2 * 0.4412 < 5.83", lt(iv.mpf(13.2) * iv.mpf
 c75 = (iv.mpf(5.83) + 24 * iv.mpf(2.41)) / 8
 check("S7.5   (5.83 + 24 * 2.41)/8 < 7.96", lt(c75, 7.96), c75)
 
-# ---------------- Proposition 6.5 ----------------
+# ---------------- Proposition 5.3 ----------------
 c4 = 4 * iv.mpf(15.9) / pi
 check("P6.5   (4/pi) C_c < 20.3", lt(c4, 20.3), c4)
 c22 = (6 + iv.mpf(20.3) * (iv.mpf(11.2) + 2 * iv.sqrt(pi))) / iv.sqrt(8)
@@ -136,7 +152,7 @@ check("P6.5   0.0910 e^{-1} > 0.033", lt(0.033, lo2), lo2)
 lo3 = iv.mpf(0.033) * iv.sqrt(iv.mpf(0.9)) / (pi * iv.sqrt(2))
 check("P6.5   0.033 sqrt(0.9)/(pi sqrt 2) > 0.007", lt(0.007, lo3), lo3)
 
-# ---------------- Corollary 6.7 ----------------
+# ---------------- Corollary 5.5 ----------------
 C1 = iv.e * iv.mpf(30) ** 5 * iv.mpf(2) ** iv.mpf(3.5)
 check("C6.7   e 30^5 2^3.5 < 7.48e8 (and < 2^32)", lt(C1, 7.48e8) and lt(C1, 2**32), C1)
 C = C1 * iv.log(2) * iv.log(10)
@@ -154,7 +170,7 @@ check("C6.7   1/(2 mu) > 2e-10", lt(2e-10, 1 / (2 * mu)), 1 / (2 * mu))
 wu = 1 / (2 * iv.mpf(15.3577))
 check("C6.7   1/(2 * 15.3577) > 0.03255", lt(0.03255, wu), wu)
 
-# ---------------- Proposition 6.8 ----------------
+# ---------------- Proposition 5.6 ----------------
 s = iv.sqrt(1 + alpha**2)
 check("P6.8   sqrt(1 + alpha^2) < 2.9063", lt(s, 2.9063), s)
 check("P6.8   1 + 2 pi alpha < 18.2", lt(1 + 2 * pi * alpha, 18.2), 1 + 2 * pi * alpha)

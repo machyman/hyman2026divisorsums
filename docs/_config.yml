@@ -23,6 +23,6 @@ kramdown:
   math_engine: mathjax   # writes \( \) and \[ \]; KaTeX renders them in the browser (_includes/katex.html)
 
 # Manuscript state shown on every page (changed at each release)
-manuscript_version: "3.8.5"
-manuscript_date: "2026-12-10"
+manuscript_version: "3.9.2"
+manuscript_date: "2026-12-11"
 arxiv: "2612.00707"

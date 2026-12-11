@@ -1,8 +1,17 @@
-"""check_A1.py -- independent evaluation of the first-order coefficient A^(1) in Theorem D (seat proposal 7.2).
-A1 = (i t / 2) [ z*gamma - sum_p log p ( T_p/S_p - z/(p-1) ) ],  t = alpha, z = 2^{i t},
+"""check_A1.py -- quick floating-point evaluation of the first-order coefficient A^(1) of Theorem D.
+
+Paper: Theorem D (thm:D) and Proposition 6.3 (prop:limit0_first). This is an independent, uncertified check
+of the value that cert_A1_iv.py encloses in interval arithmetic.
+
+A1 = (i t / 2) [ z*gamma - sum_p log p ( T_p/S_p - z/(p-1) ) ],  t = xi, z = 2^{i t},
 S_p = sum_{a>=0} (a+1)^{i t} p^{-a},  T_p = sum_{a>=0} a (a+1)^{i t} p^{-a}.
-The summand is O(log p / p^2); the tail beyond X is bounded by 4 * sum_{p>X} log p / p^2 < 4 * 2 / X (Chebyshev-type bound, crude).
-Usage: python3 -I check_A1.py [X]
+The summand is O(log p / p^2); the tail beyond X is bounded by 4 * sum_{p>X} log p / p^2 < 4 * 2 / X (a crude
+Chebyshev-type bound).
+
+Usage:        python3 -I check_A1.py [X]        (default X = 2e6)
+Output:       A1, |A1| and the crude tail bound on stdout. Recorded output: check_A1_log.txt.
+Dependencies: numpy.
+Run time:     about a second.
 """
 import sys
 import numpy as np

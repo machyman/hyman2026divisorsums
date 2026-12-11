@@ -1,11 +1,23 @@
-"""S3 numeric re-derivation for hyman2026zeta (written fresh, 2026-11-12).
+"""verify_s3.py -- independent recomputation, from the definitions only, of the constants of Supplement
+Table S1 and of the k = 1 example of the Gaussian approximation.
 
-Computes from the manuscript's definitions only:
-  - prime zeta P(s) over the first 10^6 primes, plus the crude tail bound
-  - Table 1 entries: P(k+1), -P(2k+1)/2, net lambda_k
-  - D_u(sigma_k)^2 = sum_p (log(1+p^-k))^2 / p
-  - Euler product c_l(g_k) = prod_p (1-1/p) sum_a g_k(p^a)^{i l alpha} / p^a
-  - Example k=1 quantities, S_4(1), delta_T bound, delta_1
+Paper: Supplement Table S1 (tab:lambda_k_values) and Supplement Section S6 (the Gaussian approximation of
+the amplitude). The output heading "Table 1" refers to what is now Supplement Table S1.
+
+Computes:
+  - the prime zeta function P(s) over the first 10^6 primes, with the crude tail bound
+    sum_{n > pmax} n^-2 < 1/pmax;
+  - the Table S1 entries P(k+1), -P(2k+1)/2 and L_k;
+  - D_u(sigma_k)^2 = sum_p (log(1+p^-k))^2 / p;
+  - the Euler product c_l(g_k) = prod_p (1-1/p) sum_a g_k(p^a)^{i l xi} / p^a and its saturation;
+  - the k = 1 example: A_1, S_4(1), the delta_T bound and delta_1, and the higher modes |c_l(g_1)| against
+    their Gaussian values.
+
+Usage:        python3 -I verify_s3.py
+Inputs:       none.
+Output:       the values on stdout (no log file is kept).
+Dependencies: numpy.
+Run time:     a few seconds.
 """
 import cmath
 import math
@@ -29,6 +41,7 @@ ALPHA = 2 * math.pi / math.log(10)
 
 
 def P(s):
+    """Prime zeta P(s) over the first 10^6 primes."""
     return float(np.sum(primes ** (-s)))
 
 

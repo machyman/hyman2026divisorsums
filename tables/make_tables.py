@@ -1,19 +1,26 @@
-"""make_tables.py -- generator for the numerical tables of hyman2026zeta (Section 8 and Section 7.4).
+"""make_tables.py -- generator for the numerical tables of Section 7 and of the Supplement.
 
-Produces every value in
-  * tab:validation  (Table 4): Du, bridge amplitude, 2|W_N| range, bridge ratio, Gaussian error, class;
-  * tab:recovery    (Table 5): identification of sigma_1..sigma_6 and J_1..J_6 from significands and N;
-  * the cumulant table of Section 7.4: Du, S_3, S_4, delta_T, delta_E, Gaussian and fourth-order errors;
-  * the phase comparisons quoted in Section 8.2 and the second-digit maxima of Proposition 9.2.
+Paper (as named in the Data and Code Availability statement): every value in
+  * Table 4 (tab:validation): Du, bridge amplitude, 2|W_N| range, bridge ratio, Gaussian error, class;
+  * Supplement Table S2 (tab:recovery): identification of sigma_1..sigma_6 and J_1..J_6 from significands and N;
+  * the moment table of Supplement Section S6: Du, S_3, S_4, delta_T, delta_E, Gaussian and fourth-order errors,
+    and the values eps_k quoted there;
+  * the phase comparisons of Section 7.2 (subsec:bridge_accuracy);
+  * the second-digit maxima of Supplement Section S9 (Proposition S9.1);
+  * the rate statement for sigma(n) after Proposition 3.6 (prop:finiteN), over 1e5 <= N <= 4e6.
+Its output also supplies the circles and squares of Figure 3 (figures/create_Ak_decay_fig.py).
 
 Method
-  Euler products  c1(g) = prod_p (1 - 1/p) sum_{a>=0} g(p^a)^{i alpha} p^{-a}, primes below 1.6e7, a < 40.
-  Weyl sums       W_N(f) = (1/N) sum_{n<=N} f(n)^{i alpha}, from exact sieves of the correction factor
+  Euler products  c1(g) = prod_p (1 - 1/p) sum_{a>=0} g(p^a)^{i xi} p^{-a}, primes below 1.6e7, a < 40.
+  Weyl sums       W_N(f) = (1/N) sum_{n<=N} f(n)^{i xi}, from exact sieves of the correction factor
                   g(n) = f(n)/n^k:  sigma_k: g(n) = sum_{d|n} d^{-k};  J_k: g(n) = prod_{p|n} (1 - p^{-k}).
-                  f(n)^{i alpha} = exp(i alpha (k ln n + ln g(n))), so W_N depends only on the significands.
+                  f(n)^{i xi} = exp(i xi (k ln n + ln g(n))), so W_N depends only on the significands.
 
-Usage: python3 make_tables.py OUTDIR      (writes OUTDIR/make_tables_output.json and prints a summary)
-Runtime about 2 minutes; deterministic (no random numbers).
+Usage:        python3 -I make_tables.py OUTDIR
+Output:       OUTDIR/make_tables_output.json and a summary on stdout. A recorded copy of the JSON file is
+              make_tables_output.json in this folder.
+Dependencies: numpy.
+Run time:     about 13 minutes; deterministic (no random numbers).
 """
 import json
 import math
@@ -30,6 +37,7 @@ N_SECOND = 4_000_000
 
 
 def primes_below(n):
+    """Return the primes below n."""
     s = np.ones(n, dtype=bool)
     s[:2] = False
     for i in range(2, int(n ** 0.5) + 1):
@@ -43,10 +51,12 @@ PF = PR.astype(float)
 
 
 def g_sigma(k):
+    """Return the map (p, a) -> g(p^a) = sum_{j<=a} p^{-jk}, the correction factor of sigma_k."""
     return lambda p, a: sum(p ** (-j * k) for j in range(a + 1))
 
 
 def g_jordan(k):
+    """Return the map (p, a) -> g(p^a) = 1 - p^{-k}, the correction factor of J_k."""
     return lambda p, a: 1 - p ** (-k)
 
 
@@ -59,7 +69,7 @@ def euler(gpa, freq=ALPHA, amax=40):
 
 
 def euler_split(gpa, amax=40):
-    """Split delta_E = sum_p [log|L_p| - Re u_p], u_p = (g(p)^{i alpha} - 1)/p, into
+    """Split delta_E = sum_p [log|L_p| - Re u_p], u_p = (g(p)^{i xi} - 1)/p, into
     delta_N = sum_p [log|1 + u_p| - Re u_p]   (second-order part of the prime-value factor) and
     delta_P = sum_p [log|L_p| - log|1 + u_p|]  (the prime-power values g(p^a), a >= 2)."""
     tot = np.ones(len(PF), dtype=complex)
@@ -74,6 +84,7 @@ def euler_split(gpa, amax=40):
 
 
 def cumulants(gpa):
+    """Prime-sum moments S_1..S_5, Du, L and delta_T of the correction factor gpa at primes."""
     h = np.log(gpa(PF, 1))
     out = {f"S{m}": float(np.sum(h ** m / PF)) for m in (1, 2, 3, 4, 5)}
     out["Du"] = math.sqrt(out["S2"])
@@ -83,6 +94,7 @@ def cumulants(gpa):
 
 
 def euler_summary(gpa, k):
+    """Euler product c1(g) with its Gaussian and fourth-order approximations and their errors."""
     lc = euler(gpa)
     cu = cumulants(gpa)
     mod = math.exp(lc.real)
@@ -97,6 +109,7 @@ def euler_summary(gpa, k):
 
 
 def sieve_g(fam, k, n):
+    """Exact sieve of the correction factor g(m), m <= n, for sigma_k or J_k."""
     if fam == "sigma":
         g = np.zeros(n + 1)
         for d in range(1, n + 1):
@@ -117,16 +130,19 @@ def weyl_partial(fam, k, n, freq=ALPHA):
 
 
 def name(fam, k):
+    """Display name of sigma_k, phi or J_k."""
     if fam == "sigma":
         return f"sigma_{k}"
     return "phi" if k == 1 else f"J_{k}"
 
 
 def wrap(x):
+    """Wrap an angle into [-pi, pi)."""
     return (x + math.pi) % (2 * math.pi) - math.pi
 
 
 def main():
+    """Compute every table value and write OUTDIR/make_tables_output.json (OUTDIR = argv[1])."""
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     res = {"alpha": ALPHA, "pmax": PMAX, "n_primes": int(len(PR)), "N_main": N_MAIN}
@@ -157,7 +173,7 @@ def main():
             weyl[nm] = rec
     res["weyl"] = weyl
 
-    # Identification from significands and N (Table 5)
+    # Identification from significands and N (Supplement Table S2)
     cands = [("sigma", k) for k in range(1, 7)] + [("jordan", k) for k in range(1, 7)]
     rec_rows = []
     for fam, k in cands:
@@ -183,7 +199,7 @@ def main():
         rec_rows.append(row)
     res["recovery"] = rec_rows
 
-    # Second digit (Proposition 9.2), k = 1, 2, 3 at N = 4e6
+    # Second digit (Supplement Proposition S9.1), k = 1, 2, 3 at N = 4e6
     sec = {}
     lb = np.log10(np.arange(1, 10, dtype=float))
     for k in (1, 2, 3):
@@ -202,7 +218,7 @@ def main():
             worst = max(worst, float(np.max(np.abs(cnt - pb))))
         sec[f"sigma_{k}"] = {"max_dev": worst, "ratio_to_A": worst / ep[f"sigma_{k}"]["A"]}
         if k == 1:
-            # rate claims of Section 3.5 and 9.1 for sigma(n), over 1e5 <= N <= 4e6
+            # rate statement after Proposition 3.6 for sigma(n), over 1e5 <= N <= 4e6
             lim = ep["sigma_1"]["chat_mod"]
             cf = np.abs(np.cumsum(np.exp(1j * ALPHA * np.log(g[1:]))) / m)
             wn = math.sqrt(1 + ALPHA ** 2) * np.abs(np.cumsum(np.exp(1j * ALPHA * (np.log(m) + np.log(g[1:])))) / m)

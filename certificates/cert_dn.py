@@ -1,10 +1,21 @@
-"""cert_dn.py -- interval certificate for the constants in the proof of Prop. prop:dn_discrepancy
-(hyman2026zeta_v2_4_0; R7_3 item 3): 1 - P(2) > 0.5477, 0.5477 - 2/11 > 0.3658, 2 sqrt(11) <= 6.634,
-and pi(N) <= N/2 for N >= 8 (checked to 1e6 here; for N > 1e6 it follows from pi(N) <= N/2, since
-every prime above 2 is odd and 1, 9 are not prime). Negative controls: the planted false claims
-1 - P(2) > 0.548 and 2 sqrt(11) <= 6.633 must be rejected.
+"""cert_dn.py -- interval certificate for the numerical constants in the proof of Proposition 5.2.
 
-Usage: python3 -I cert_dn.py
+Paper: Proposition 5.2 (prop:dn_discrepancy), the discrepancy of d(n). Listed in Supplement Table S3.
+
+Certified inequalities:
+  1 - P(2) > 0.5477,  0.5477 - 2/11 > 0.3658,  2 sqrt(11) <= 6.634,  and pi(N) <= N/2 for N >= 8.
+  P(s) is the prime zeta function. The last inequality is checked directly up to 10^6; for N > 10^6
+  it holds because every prime above 2 is odd and 1 and 9 are not prime.
+Method: mpmath.iv interval arithmetic at 80-bit precision. P(2) is summed over the primes p <= X = 10^5,
+  and the omitted primes are bounded by sum_{n > X} n^-2 < 1/X.
+Negative controls: the planted false claims 1 - P(2) > 0.548 and 2 sqrt(11) <= 6.633 must be rejected.
+
+Usage:        python3 -I cert_dn.py
+Inputs:       none.
+Output:       one PASS or FAIL line per check on stdout; exit status 1 if any check fails or any planted
+              false claim passes. Recorded output: cert_dn_log.txt.
+Dependencies: mpmath, numpy.
+Run time:     under a second.
 """
 import sys
 

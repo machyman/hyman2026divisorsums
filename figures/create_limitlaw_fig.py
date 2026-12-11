@@ -1,14 +1,21 @@
-"""create_limitlaw_fig.py -- Figure for Theorem A / Theorem 3.7 of hyman2026zeta v3_1_0.
-Usage: python3 -I create_limitlaw_fig.py OUTDIR
-Writes OUTDIR/fig_limitlaw.pdf and OUTDIR/fig_limitlaw_data.json. No random numbers.
+"""create_limitlaw_fig.py -- Figure 2 (fig:limitlaw), the limit law of Theorem A.
+
+Paper: Figure 2, file fig_limitlaw.pdf; Theorem A (thm:A) and Theorem 3.8 (thm:rotating).
+
 (a) k = 1: the observed digit-1 frequency of sigma(n), n <= N, plotted against the rotation r_N = log10 N mod 1
-    for N between 10^4 and 5*10^5 (3000 values, log-spaced), and the limit curve phi_1(r) = nu_1([0, log10 2) - r)
-    from the Fourier coefficients c_h(g_1)/(1 + i h alpha), h <= 150.
+    for N between 10^4 and 5*10^5 (3000 values, log-spaced), and the limit curve F_1(r) = nu_1([0, log10 2) - r)
+    from the Fourier coefficients c_h(g_1)/(1 + i h xi), h <= 150.
 (b) k = 1..10: D(nu_k) from the Fourier coefficients, the empirical discrepancy of {log10 sigma_k(n)}_{n <= 10^6},
     the wrapped-exponential value D(q_delta), delta = ln10/k, and ln10/(8k).
-Euler products over primes <= 2*10^5 with prime powers a <= 40 (as in thmA_check.py).
-Palette: #1f77b4 and #d62728 (validated for colour-vision separation) plus grey and black; every series also
-differs by marker or line style.
+Euler products run over primes <= 2*10^5 with prime powers a <= 40, as in tables/thmA_check.py.
+Palette: #1f77b4 and #d62728 (chosen to stay distinct under colour-vision deficiency) plus grey and black;
+every series also differs by marker or line style. No random numbers.
+
+Usage:        python3 -I create_limitlaw_fig.py OUTDIR
+Output:       OUTDIR/fig_limitlaw.pdf, OUTDIR/fig_limitlaw_data.json (the plotted values) and
+              OUTDIR/fig_limitlaw_preview.png; the ranges of F_1 and of the observed frequency on stdout.
+Dependencies: numpy, matplotlib.
+Run time:     about 35 seconds.
 """
 import json
 import os
@@ -33,6 +40,7 @@ hs = np.arange(1, H + 1)
 
 
 def coeffs(k):
+    """Fourier coefficients c_h(g_k)/(1 + i k h xi) of nu_k, for the modes hs."""
     a = np.arange(1, A + 1)[None, :]
     p = P[:, None]
     g = (1 - p ** (-k * (a + 1))) / (1 - p ** (-k))
@@ -41,18 +49,21 @@ def coeffs(k):
 
 
 def D_nu(ah):
+    """Discrepancy D(nu) = max - min of F(u) - u on a grid, from the Fourier coefficients ah."""
     u = np.linspace(0, 1, 20001)[:, None]
     E = np.sum(2 * np.real(ah[None, :] * (1 - np.exp(-2j * np.pi * hs[None, :] * u)) / (2j * np.pi * hs[None, :])), axis=1)
     return float(E.max() - E.min())
 
 
 def D_q(k):
+    """Discrepancy D(q_delta) of the wrapped exponential, delta = ln 10 / k."""
     d = np.log(10) / k
     u = np.linspace(0, 1, 200001)
     return float(np.max(u - np.expm1(d * u) / np.expm1(d)))
 
 
 def D_emp(k, N):
+    """Empirical extreme discrepancy of {log10 sigma_k(n)}, n <= N."""
     s = np.zeros(N + 1)
     for d in range(1, N + 1):
         s[d::d] += float(d) ** (-k)
@@ -92,7 +103,7 @@ json.dump({"phi1_min": float(phi.min()), "phi1_max": float(phi.max()),
 
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 6.6))
 ax1.scatter(rN, 100 * obs, s=14, color="#1f77b4", alpha=0.35, linewidths=0, label="observed, $10^4 \\leq N \\leq 5 \\times 10^5$")
-ax1.plot(r, 100 * phi, color="#d62728", linewidth=0.8, label="limit $\\varphi_1(r)$")
+ax1.plot(r, 100 * phi, color="#d62728", linewidth=0.8, label="limit $F_1(r)$")
 ax1.axhline(100 * np.log10(2), color="#666666", linestyle="--", linewidth=0.9, label="Benford 30.1%")
 ax1.set_xlabel("rotation $r = \\log_{10} N$ modulo 1", fontsize=10)
 ax1.set_ylabel("digit-1 frequency of $\\sigma(n)$ (%)", fontsize=10)

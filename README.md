@@ -6,7 +6,9 @@
 Code, interval-arithmetic certificates and logs for
 
 > J. M. Hyman, *Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantine Discrepancy of d(n)*,
-> arXiv:2612.00707 (https://arxiv.org/abs/2612.00707). Manuscript version 3.9.2 (2026-12-11).
+> arXiv:2612.00707 (https://arxiv.org/abs/2612.00707). Manuscript version 3.9.6 (2026-12-13).
+
+Archived on Zenodo: release v3.9.2, https://doi.org/10.5281/zenodo.25113401 (all versions: https://doi.org/10.5281/zenodo.25113400).
 
 Every program named in the article and its Supplement is here. The repository was named `hyman2026leading` until 2026-12-11;
 script headers and logs written before then use that key or the earlier `hyman2026zeta`.
@@ -76,11 +78,12 @@ corresponding sums over all integers; each script states its tail bounds in its 
 | create_limitlaw_fig.py | Fig. 2 | `python3 -I create_limitlaw_fig.py OUTDIR` |
 | create_Ak_decay_fig.py | Fig. 3 | `python3 create_Ak_decay_fig.py ../tables/make_tables_output.json OUTDIR` |
 | create_two_regimes_fig.py | Fig. 4 | `python3 create_two_regimes_fig.py OUTDIR` |
+| create_thmD_fig.py | Fig. 5 | `python3 -I create_thmD_fig.py OUTDIR` |
 | create_fingerprint_plot.py | Fig. S1 | `python3 create_fingerprint_plot.py` |
 | create_figures_v3.py | Fig. S2 | `python3 create_figures_v3.py` |
 | compute_classification.py | Table 5 | `python3 compute_classification.py` |
 
-The PDFs in this folder are the figures as printed in v3_9_2. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
+The PDFs in this folder are the figures as printed in v3_9_6. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
 
 ## Development Tools
 
@@ -147,10 +150,12 @@ figures/create_digit1_oscillation.py
 figures/create_figures_v3.py
 figures/create_fingerprint_plot.py
 figures/create_limitlaw_fig.py
+figures/create_thmD_fig.py
 figures/create_two_regimes_fig.py
 figures/fig0_digit1_oscillation.pdf
 figures/fig1_Ak_decay.pdf
 figures/fig2_sigma_oscillation.pdf
+figures/fig5_thmD.pdf
 figures/fig_fingerprint.pdf
 figures/fig_limitlaw.pdf
 figures/fig_limitlaw_data.json

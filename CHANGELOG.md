@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-13 (Zenodo DOI; manuscript v3_9_6)
+- Release v3.9.2 is archived on Zenodo: version DOI 10.5281/zenodo.25113401, concept DOI 10.5281/zenodo.25113400. The DOIs are in
+  CITATION.cff, this README and the reader's site. Manuscript v3_9_6 prints the version DOI in its data
+  statement and follows the Benford's Law Project notation guide v1.4.3 (ln for explicit numbers, and a
+  few renamed symbols).
+- New Figure 5 (Theorem D: the amplitude of sigma_eps as eps -> 0 against the leading term and the
+  Gaussian approximation), drawn by figures/create_thmD_fig.py (under a minute; PDF bytes deterministic).
+- Supplement Figure S2 has the y-axis label "Density" (was "Density psi(s)"); figures/create_figures_v3.py
+  changes only that label. Other code, logs and figures are unchanged.
+
 ## 2026-12-11 (manuscript v3_9_2)
 - Notation follows the notation guide (v1.1) of the Benford's Law project (from the book *Beyond Benford's Law*):
   the frequency 2 pi / ln 10 is now xi (was alpha), significand densities are psi, the logarithmic bias of

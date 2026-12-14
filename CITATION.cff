@@ -12,8 +12,15 @@ repository-code: "https://github.com/machyman/hyman2026divisorsums"
 url: "https://machyman.github.io/hyman2026divisorsums/"
 license: MIT
 version: "3.9.2"
+doi: "10.5281/zenodo.25113400"
 date-released: "2026-12-11"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25113401"
+    description: "Zenodo archive of release v3.9.2"
+  - type: doi
+    value: "10.5281/zenodo.25113400"
+    description: "Zenodo archive, all versions"
   - type: other
     value: "arXiv:2612.00707"
     description: "Preprint of the article"

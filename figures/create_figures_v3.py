@@ -143,7 +143,7 @@ ax.plot(s, rho_fitted, 'b-', linewidth=2, label='Oscillatory model', zorder=4)
 ax.fill_between(s, rho_benford, rho_fitted, alpha=0.15, color='blue', zorder=1)
 
 ax.set_xlabel(r'Significand $s$')
-ax.set_ylabel(r'Density $\psi(s)$')
+ax.set_ylabel(r'Density')
 ax.set_xlim(1, 10)
 ax.set_ylim(0.0, 0.65)
 ax.legend(loc='upper right', framealpha=0.95)

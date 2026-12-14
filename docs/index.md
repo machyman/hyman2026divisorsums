@@ -9,7 +9,7 @@ title: "Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantin
 **James M. Hyman**, Department of Mathematics, Tulane University<br>
 Manuscript version {{ site.manuscript_version }} ({{ site.manuscript_date }}) · arXiv:2612.00707 [math.NT]
 
-[Article on arXiv](https://arxiv.org/abs/2612.00707) · [Reproduce the results](reproduce.md) · [Code on GitHub](https://github.com/machyman/hyman2026divisorsums) · [How to cite](#how-to-cite)
+[Article on arXiv](https://arxiv.org/abs/2612.00707) · [Reproduce the results](reproduce.md) · [Code on GitHub](https://github.com/machyman/hyman2026divisorsums) · [Code on Zenodo](https://doi.org/10.5281/zenodo.25113401) · [How to cite](#how-to-cite)
 
 The arXiv listing may show an earlier version of the manuscript than the one named above.
 
@@ -52,6 +52,22 @@ This text follows the AI-Assisted Preparation statement in the article.
 }
 ```
 {% endraw %}
+
+To cite the code, use the Zenodo record of the release:
+
+{% raw %}
+```bibtex
+@misc{hyman2026divisorsumscode,
+  author       = {Hyman, James M.},
+  title        = {Code and certificates for ``Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantine Discrepancy of d(n)''},
+  howpublished = {Zenodo, release v3.9.2},
+  year         = {2026},
+  doi          = {10.5281/zenodo.25113401}
+}
+```
+{% endraw %}
+
+The concept DOI 10.5281/zenodo.25113400 always resolves to the newest archived release.
 
 The repository's [`CITATION.cff`](https://github.com/machyman/hyman2026divisorsums/blob/main/CITATION.cff) carries the same metadata for citation tools.
 MIT License ([`LICENSE`](https://github.com/machyman/hyman2026divisorsums/blob/main/LICENSE)).

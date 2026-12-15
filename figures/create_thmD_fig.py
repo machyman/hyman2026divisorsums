@@ -90,6 +90,7 @@ def du2(eps, P):
 
 
 def main():
+    """Compute the three curves of Figure 5 on 31 values of eps in [1e-3, 1], print the checks, save OUTDIR/fig5_thmD.*"""
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     P = primes_upto(X)

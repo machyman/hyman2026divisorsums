@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 (manuscript v3_9_7)
+- Manuscript v3_9_7 changes one word in the statement of Theorem 5.11(iv); figures and numbers are unchanged.
+- figures/create_thmD_fig.py: a docstring for main(). The code is unchanged (identical syntax tree with
+  docstrings removed), so fig5_thmD.pdf is unchanged.
+
 ## 2026-12-13 (Zenodo DOI; manuscript v3_9_6)
 - Release v3.9.2 is archived on Zenodo: version DOI 10.5281/zenodo.25113401, concept DOI 10.5281/zenodo.25113400. The DOIs are in
   CITATION.cff, this README and the reader's site. Manuscript v3_9_6 prints the version DOI in its data

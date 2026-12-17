@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (manuscript v4_0_0)
+- Manuscript v4_0_0: the abstract and the opening of the introduction lead with the theorems; the data
+  statement names create_thmD_fig.py for Figure 5. Results, figures, numbers and code are unchanged.
+
 ## 2026-12-14 (manuscript v3_9_7)
 - Manuscript v3_9_7 changes one word in the statement of Theorem 5.11(iv); figures and numbers are unchanged.
 - figures/create_thmD_fig.py: a docstring for main(). The code is unchanged (identical syntax tree with

@@ -80,7 +80,7 @@ corresponding sums over all integers; each script states its tail bounds in its 
 | create_figures_v3.py | Fig. S2 | `python3 create_figures_v3.py` |
 | compute_classification.py | Table 5 | `python3 compute_classification.py` |
 
-The PDFs in this folder are the figures as printed in v3_9_7. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
+The PDFs in this folder are the figures as printed in v4_0_0. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
 
 {% endraw %}
 

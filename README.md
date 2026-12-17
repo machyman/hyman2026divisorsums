@@ -6,7 +6,7 @@
 Code, interval-arithmetic certificates and logs for
 
 > J. M. Hyman, *Leading Digits of Divisor Sums: Explicit Oscillations and the Diophantine Discrepancy of d(n)*,
-> arXiv:2612.00707 (https://arxiv.org/abs/2612.00707). Manuscript version 3.9.7 (2026-12-14).
+> arXiv:2612.00707 (https://arxiv.org/abs/2612.00707). Manuscript version 4.0.0 (2026-12-16).
 
 Archived on Zenodo: release v3.9.2, https://doi.org/10.5281/zenodo.25113401 (all versions: https://doi.org/10.5281/zenodo.25113400).
 
@@ -83,7 +83,7 @@ corresponding sums over all integers; each script states its tail bounds in its 
 | create_figures_v3.py | Fig. S2 | `python3 create_figures_v3.py` |
 | compute_classification.py | Table 5 | `python3 compute_classification.py` |
 
-The PDFs in this folder are the figures as printed in v3_9_7. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
+The PDFs in this folder are the figures as printed in v4_0_0. Figures 1, 2 and 4 and Supplement Figure S2 were redrawn for the notation change (axis and legend labels only); the others are unchanged since v3_1_0.
 
 ## Development Tools
 
